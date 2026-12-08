@@ -1,6 +1,6 @@
 {
   "name": "community-edr-api",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "description": "",
   "main": "build/index.js",
   "type": "module",
@@ -13,26 +13,26 @@
   "author": "DKFN & Tallyrald",
   "license": "MIT",
   "dependencies": {
-    "axios": "^1.9.0",
-    "axios-rate-limit": "^1.4.0",
+    "axios": "^1.21.1",
+    "axios-rate-limit": "^1.9.0",
     "cheerio": "*",
-    "compression": "^1.8.0",
-    "cors": "^2.8.5",
-    "cron": "^4.3.0",
-    "express": "^4.21.2",
-    "helmet": "^8.1.0",
-    "lodash": "^4.17.21",
-    "morgan": "^1.10.0",
-    "pg": "^8.15.6"
+    "compression": "^1.8.2",
+    "cors": "^2.8.6",
+    "cron": "^4.4.2",
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "lodash": "^4.18.1",
+    "morgan": "^1.12.1",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "@simrail/types": "^0.0.4",
-    "@types/compression": "^1.7.5",
-    "@types/cors": "^2.8.17",
-    "@types/express": "^4.17.21",
-    "@types/lodash": "^4.17.16",
-    "@types/morgan": "^1.9.9",
-    "@types/pg": "^8.11.14",
-    "typescript": "^5.8.3"
+    "@types/compression": "^1.8.1",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/lodash": "^4.17.27",
+    "@types/morgan": "^1.9.10",
+    "@types/pg": "^8.23.1",
+    "typescript": "^6.0.3"
   }
 }

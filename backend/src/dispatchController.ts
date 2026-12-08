@@ -1,8 +1,8 @@
-import {newInternalIdToSrId, POSTS} from "./config.js";
+import { newInternalIdToSrId, POSTS } from "./config.js";
 import express from "express";
-import {getStationTimetable} from "./dataTransformer/stations.js";
-import {getTrainTimetable} from "./dataTransformer/train.js";
-import _ from "lodash";
+import { getStationTimetable } from "./dataTransformer/stations.js";
+import { getTrainTimetable } from "./dataTransformer/train.js";
+import { keyBy, sortBy } from "lodash";
 import { IFrontendStationTrainRow } from "./interfaces/IFrontendStationTrainRow.js";
 import { IEdrServerTrain } from "./interfaces/IEdrServerTrain.js";
 import { ISpeedLimit } from "./interfaces/ISpeedLimit.js";
@@ -11,7 +11,7 @@ const mergePostRows = (allPostsResponse: IFrontendStationTrainRow[][]) => {
     const primaryPostRows = allPostsResponse[0];
     const secondaryPostsRows = allPostsResponse.slice(1);
 
-    const keyedSecondaryPostsRows = secondaryPostsRows.map((secondaryPostRows) => _.keyBy(secondaryPostRows, 'trainNoLocal'));
+    const keyedSecondaryPostsRows = secondaryPostsRows.map((secondaryPostRows) => keyBy(secondaryPostRows, 'trainNoLocal'));
 
     // Handle stations that have multiple posts, merge their data into a single entry
     const mergedPostsRows = primaryPostRows.reduce((acc, v) => [
@@ -22,28 +22,31 @@ const mergePostRows = (allPostsResponse: IFrontendStationTrainRow[][]) => {
         }
     ], new Array<IFrontendStationTrainRow>());
 
-    const keyedFirstPostTrains = _.keyBy(primaryPostRows, 'trainNoLocal');
+    const keyedFirstPostTrains = keyBy(primaryPostRows, 'trainNoLocal');
 
-    secondaryPostsRows.map((secondary_post_trains) => {
-        secondary_post_trains.map(train => {
+    for (const secondaryPostTrains of secondaryPostsRows) {
+        for (const train of secondaryPostTrains) {
             if (!keyedFirstPostTrains[train.trainNoLocal]) {
                 mergedPostsRows.push(train);
             }
-        });
-    });
+        }
+    }
 
-    return _.sortBy(mergedPostsRows, 'scheduledArrivalObject');
+    return sortBy(mergedPostsRows, 'scheduledArrivalObject');
 }
 
-export async function dispatchController(req: express.Request, res: express.Response, trainList: IEdrServerTrain[]) {
+export function dispatchController(req: express.Request, res: express.Response, trainList: IEdrServerTrain[]) {
     const { post } = req.params;
+    if (typeof post !== 'string') {
+        return;
+    }
 
     if (trainList === undefined || trainList === null) {
         console.error("Timetable is empty, cannot process dispatch request!")
         return res.sendStatus(500);
     }
 
-    if (!newInternalIdToSrId[post]){
+    if (!newInternalIdToSrId[post]) {
         return res.status(400).send({
             "error": "PEBKAC",
             "message": "Server or post is not supported"
@@ -53,7 +56,7 @@ export async function dispatchController(req: express.Request, res: express.Resp
     try {
         const mergePosts = req.query.mergePosts === "true";
         const postsToFetch = mergePosts ? POSTS[post] : [newInternalIdToSrId[post]];
-        const data = await Promise.all(postsToFetch.map(post => getStationTimetable(post, trainList)));
+        const data = postsToFetch.map(post => getStationTimetable(post, trainList));
         const mergedPosts = mergePostRows(data);
         return res
             .setHeader("Cache-control", 'public, max-age=28800 stale-if-error=604800 must-revalidate')
@@ -64,8 +67,11 @@ export async function dispatchController(req: express.Request, res: express.Resp
     }
 }
 
-export async function trainTimetableController(req: express.Request, res: express.Response, trainList: IEdrServerTrain[], speedLimits: ISpeedLimit[]) {
-    const {trainNo} = req.params;
+export function trainTimetableController(req: express.Request, res: express.Response, trainList: IEdrServerTrain[], speedLimits: ISpeedLimit[]) {
+    const { trainNo } = req.params;
+    if (typeof trainNo !== 'string') {
+        return;
+    }
 
     if (trainList === undefined || trainList === null) {
         console.error("Timetable is empty, cannot process train timetable request!")
@@ -73,7 +79,7 @@ export async function trainTimetableController(req: express.Request, res: expres
     }
 
     try {
-        const data = await getTrainTimetable(trainNo, trainList, speedLimits);
+        const data = getTrainTimetable(trainNo, trainList, speedLimits);
         res
             .setHeader("Cache-control", 'public, max-age=28800 stale-if-error=604800 must-revalidate')
             .send(data);

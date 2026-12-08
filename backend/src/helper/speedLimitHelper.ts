@@ -1,5 +1,5 @@
-import { ISpeedLimit } from "../interfaces/ISpeedLimit";
-import { ISpeedLimitApi } from "../interfaces/ISpeedLimitApi";
+import { ISpeedLimit } from "../interfaces/ISpeedLimit.js";
+import { ISpeedLimitApi } from "../interfaces/ISpeedLimitApi.js";
 
 export function ConvertSpeedsApiToInternal(speeds: ISpeedLimitApi[]): ISpeedLimit[] {
     return speeds.map(speedLimit => {

@@ -1,17 +1,18 @@
 {
   "compilerOptions": {
-    "target": "es2022",
+    "target": "esnext",
     "allowJs": true,
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "strict": true,
     "forceConsistentCasingInFileNames": true,
     "noFallthroughCasesInSwitch": true,
-    "module": "ES2022",
-    "moduleResolution": "node",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "outDir": "build",
+    "rootDir": "./src",
+    "outDir": "./build",
   },
   "exclude": [],
   "include": [

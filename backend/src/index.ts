@@ -2,13 +2,13 @@ import express from "express";
 import morgan from "morgan";
 import cors, { CorsOptions } from "cors";
 import compression from "compression";
-import fs from "fs";
+import fs from "node:fs";
 import Cron from "cron";
 const app = express();
 const Logger = morgan('tiny');
 
-import {dispatchController, trainTimetableController} from "./dispatchController.js";
-import {getServerList, getStationsList, getTrainsListForPost, getServerTz, getPlayer, getFullTimetable, getSpeedLimitsFromSimkol, getServerCodeList, getTrainsList, getServerTime, getEdrTimetable} from "./serverController.js";
+import { dispatchController, trainTimetableController } from "./dispatchController.js";
+import { getServerList, getStationsList, getTrainsListForPost, getServerTz, getPlayer, getFullTimetable, getSpeedLimitsFromSimkol, getServerCodeList, getTrainsList, getServerTime, getEdrTimetable } from "./serverController.js";
 import helmet from "helmet";
 import { ISpeedLimitApi } from "./interfaces/ISpeedLimitApi.js";
 import { ISpeedLimit } from "./interfaces/ISpeedLimit.js";
@@ -21,67 +21,71 @@ import { IEdrServerTrain } from "./interfaces/IEdrServerTrain.js";
 
 let completeTrainList: ICompleteTrainList = {};
 let speeds: ISpeedLimit[];
-const updateTimetable = () => {
-    getServerCodeList().then(async serverList => {
-        serverList.map(serverCode => {
-            getFullTimetable(serverCode).then(response1 => {
+const updateTimetable = async () => {
+    try {
+        const serverList = await getServerCodeList();
+        const fullTimetableList = await Promise.all(serverList.map(serverCode => getFullTimetable(serverCode)));
+        const edrTimetableList = await Promise.all(serverList.map(serverCode => getEdrTimetable(serverCode)));
+        for (const serverCode of serverList) {
+            try {
+                const response1 = fullTimetableList[serverList.indexOf(serverCode)];
+
                 const detailedTimetable = response1.data as IAllServerTrain[];
-                getEdrTimetable(serverCode).then(response2 => {
-                    const edrTimetable = response2.data as IEdrServerTrain[];
+                const response2 = edrTimetableList[serverList.indexOf(serverCode)];
+                const edrTimetable = response2.data as IEdrServerTrain[];
 
-                    const finalTimetable: IFullServerTrain[] = detailedTimetable.map(entry => {
-                        const edrEntry = edrTimetable.find(edrEntry => edrEntry.trainNoLocal === entry.trainNoLocal);
+                const finalTimetable: IFullServerTrain[] = detailedTimetable.map(entry => {
+                    const edrEntry = edrTimetable.find(edrEntry => edrEntry.trainNoLocal === entry.trainNoLocal);
 
-                        return {
-                            ...entry,
-                            usageNotes: edrEntry?.usageNotes,
-                            ownNotes: edrEntry?.ownNotes,
-                            isQualityTracked: edrEntry?.isQualityTracked,
-                            isOverGauge: edrEntry?.isOverGauge,
-                            isOverWeight: edrEntry?.isOverWeight,
-                            isOtherExceptional: edrEntry?.isOtherExceptional,
-                            isHighRiskCargo: edrEntry?.isHighRiskCargo,
-                            isDangerousCargo: edrEntry?.isDangerousCargo,
-                            carrierName: edrEntry?.carrierName,
-                            timetable: entry.timetable.map((row, i) => {
-                                const edrTimetableEntry = edrEntry?.timetable?.find(edrRow => edrRow.indexOfPoint === i);
-                                const stopType = row?.stopType?.toLowerCase();
-                                let stopTypeNumber = 0;
-                                if (stopType === 'commercialstop') {
-                                    stopTypeNumber = 1;
-                                } else if (stopType === 'noncommercialstop') {
-                                    stopTypeNumber = 2;
-                                }
+                    return {
+                        ...entry,
+                        usageNotes: edrEntry?.usageNotes,
+                        ownNotes: edrEntry?.ownNotes,
+                        isQualityTracked: edrEntry?.isQualityTracked,
+                        isOverGauge: edrEntry?.isOverGauge,
+                        isOverWeight: edrEntry?.isOverWeight,
+                        isOtherExceptional: edrEntry?.isOtherExceptional,
+                        isHighRiskCargo: edrEntry?.isHighRiskCargo,
+                        isDangerousCargo: edrEntry?.isDangerousCargo,
+                        carrierName: edrEntry?.carrierName,
+                        timetable: entry.timetable.map((row, i) => {
+                            const edrTimetableEntry = edrEntry?.timetable?.find(edrRow => edrRow.indexOfPoint === i);
+                            const stopType = row?.stopType?.toLowerCase();
+                            let stopTypeNumber = 0;
+                            if (stopType === 'commercialstop') {
+                                stopTypeNumber = 1;
+                            } else if (stopType === 'noncommercialstop') {
+                                stopTypeNumber = 2;
+                            }
 
-                                return {
-                                    ...row,
-                                    actualArrivalTime: edrTimetableEntry?.actualArrivalTime,
-                                    actualDepartureTime: edrTimetableEntry?.actualDepartureTime,
-                                    confirmedBy: edrTimetableEntry?.confirmedBy,
-                                    indexOfPoint: i,
-                                    isActive: edrTimetableEntry?.isActive,
-                                    isConfirmed: edrTimetableEntry?.isConfirmed,
-                                    isStoped: edrTimetableEntry?.isStoped,
-                                    leftTrack: edrTimetableEntry?.leftTrack,
-                                    plannedStop: edrTimetableEntry?.plannedStop,
-                                    stopDuration: edrTimetableEntry?.stopDuration,
-                                    stopTypeNumber,
-                                    timetableType: edrTimetableEntry?.timetableType,
-                                } as IFullTrainTimetable;
-                            }),
-                        } as IFullServerTrain;
-                    });
-
-                    completeTrainList[serverCode] = finalTimetable;
+                            return {
+                                ...row,
+                                actualArrivalTime: edrTimetableEntry?.actualArrivalTime,
+                                actualDepartureTime: edrTimetableEntry?.actualDepartureTime,
+                                confirmedBy: edrTimetableEntry?.confirmedBy,
+                                indexOfPoint: i,
+                                isActive: edrTimetableEntry?.isActive,
+                                isConfirmed: edrTimetableEntry?.isConfirmed,
+                                isStoped: edrTimetableEntry?.isStoped,
+                                leftTrack: edrTimetableEntry?.leftTrack,
+                                plannedStop: edrTimetableEntry?.plannedStop,
+                                stopDuration: edrTimetableEntry?.stopDuration,
+                                stopTypeNumber,
+                                timetableType: edrTimetableEntry?.timetableType,
+                            } as IFullTrainTimetable;
+                        }),
+                    } as IFullServerTrain;
                 });
-            }).catch((e) => {
+
+                completeTrainList[serverCode] = finalTimetable;
+            } catch (e: any) {
                 console.log(`[${new Date().getHours()}:${new Date().getMinutes()}:${new Date().getSeconds()}] Error while fetching server timetable (${serverCode}), skipping update!`);
                 console.log(e.message);
-            });
-        });
-    }).catch(() => {
+            };
+        }
+    } catch {
         console.log("Cannot fetch server code list, skipping timetable update!");
-    });
+    };
 }
 
 const updateSpeedLimits = () => {
@@ -93,7 +97,7 @@ const updateSpeedLimits = () => {
 
 const cronTimetableUpdater = new Cron.CronJob(
     '30 0,8,16 * * *',
-    () => { updateTimetable() },
+    () => { void updateTimetable() },
     null,
     false,
     'Europe/Warsaw'
@@ -110,7 +114,7 @@ const cronSpeedLimitUpdater = new Cron.CronJob(
 cronTimetableUpdater.start();
 cronSpeedLimitUpdater.start();
 updateSpeedLimits();
-updateTimetable();
+await updateTimetable();
 
 const corsConfig: CorsOptions = {
     allowedHeaders: "content-type",
@@ -128,12 +132,12 @@ app
     .get("/server/tz/:serverCode", getServerTz)
     .get("/stations/:serverCode", getStationsList)
     .get("/trains/:serverCode", getTrainsList)
-    .get("/trains/:serverCode/:post", (req: express.Request, res: express.Response) => getTrainsListForPost(req, res, completeTrainList[req.params.serverCode]))
-    .get("/dispatch/:serverCode/:post", (req: express.Request, res: express.Response) => dispatchController(req, res, completeTrainList[req.params.serverCode]))
-    .get("/train/:serverCode/:trainNo", (req: express.Request, res: express.Response) => trainTimetableController(req, res, completeTrainList[req.params.serverCode], speeds))
+    .get("/trains/:serverCode/:post", (req: express.Request, res: express.Response) => getTrainsListForPost(req, res, completeTrainList[typeof req.params.serverCode === 'string' ? req.params.serverCode : req.params.serverCode?.[0]]))
+    .get("/dispatch/:serverCode/:post", (req: express.Request, res: express.Response) => dispatchController(req, res, completeTrainList[typeof req.params.serverCode === 'string' ? req.params.serverCode : req.params.serverCode?.[0]]))
+    .get("/train/:serverCode/:trainNo", (req: express.Request, res: express.Response) => trainTimetableController(req, res, completeTrainList[typeof req.params.serverCode === 'string' ? req.params.serverCode : req.params.serverCode?.[0]], speeds))
     .get("/steam/:steamId", getPlayer);
 app.listen(process.env.LISTEN_PORT);
 
-console.log("🚆 Simrail Community EDR backend v2.7");
+console.log("🚆 Simrail Community EDR backend v2.8");
 console.log("💻 https://github.com/simrail/EDR");
 console.log("🐛 https://github.com/simrail/EDR/issues")

@@ -1,16 +1,16 @@
-import _ from "lodash";
+import { omit, sortBy } from "lodash";
 import { IEdrServerTrain } from "../interfaces/IEdrServerTrain.js";
 import { IFrontendStationTrainRow } from "../interfaces/IFrontendStationTrainRow.js";
 
-export const getStationTimetable = async (stationId: number, trainList: IEdrServerTrain[]) => {
-    const trainsForStation = trainList.filter(train => train.timetable.some(checkpoint => parseInt(checkpoint.pointId) === stationId));
-    const withDynamicData: Promise<IFrontendStationTrainRow>[] = trainsForStation.map(async (train) => {
-        const stationEntry = train.timetable.find(checkpoint => parseInt(checkpoint.pointId) === stationId);
+export const getStationTimetable = (stationId: number, trainList: IEdrServerTrain[]) => {
+    const trainsForStation = trainList.filter(train => train.timetable.some(checkpoint => Number.parseInt(checkpoint.pointId) === stationId));
+    const withDynamicData: IFrontendStationTrainRow[] = trainsForStation.map((train) => {
+        const stationEntry = train.timetable.find(checkpoint => Number.parseInt(checkpoint.pointId) === stationId);
         if (stationEntry == undefined) {
             return {} as IFrontendStationTrainRow;
         }
 
-        const stationIndex = train.timetable.findIndex(checkpoint => parseInt(checkpoint.pointId) === stationId);
+        const stationIndex = train.timetable.findIndex(checkpoint => Number.parseInt(checkpoint.pointId) === stationId);
         let previousEntry = null;
         if (stationIndex > 0) {
             previousEntry = train.timetable[stationIndex - 1];
@@ -22,7 +22,7 @@ export const getStationTimetable = async (stationId: number, trainList: IEdrServ
         }
 
         return {
-            ..._.omit(train, 'timetable'),
+            ...omit(train, 'timetable'),
             trainType: stationEntry.trainType,
             stopType: stationEntry.stopTypeNumber,
             track: stationEntry.track,
@@ -43,5 +43,9 @@ export const getStationTimetable = async (stationId: number, trainList: IEdrServ
         };
     });
 
-    return Promise.all(withDynamicData).then(result => _.sortBy(result, 'scheduledArrivalObject'));
+    for (const result of withDynamicData) {
+        sortBy(result, 'scheduledArrivalObject');
+    }
+
+    return withDynamicData;
 }

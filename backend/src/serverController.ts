@@ -1,5 +1,5 @@
 import { osrmClient, selfClient, simkolClient, simrailClient, strictAwsSimrailClient } from "./simrailClient.js";
-import {BASE_AWS_API, BASE_SIMRAIL_API, POSTS, stationPositions} from "./config.js";
+import { BASE_AWS_API, BASE_SIMRAIL_API, POSTS, stationPositions } from "./config.js";
 import express from "express";
 import { ApiResponse, Server, Station, Train } from "@simrail/types";
 import { ISteamUser } from "./interfaces/ISteamUser.js";
@@ -8,14 +8,14 @@ import { IRouteData } from "./interfaces/IRouteData.js";
 import { IEdrServerTrain } from "./interfaces/IEdrServerTrain.js";
 
 // For every server we store the number of seconds since the last update & the current time on that server
-const timeList: {[x: string]: [number, number]} = {};
+const timeList: { [x: string]: [number, number] } = {};
 setInterval(() => {
-    Object.keys(timeList).map(key => {
+    for (const key of Object.keys(timeList)) {
         // Increment seconds since last update from API
         timeList[key][0] = timeList[key][0] + 1;
         // Increment time on server by 1 second
         timeList[key][1] = timeList[key][1] + 1000;
-    });
+    }
 }, 1000);
 
 export async function getServerCodeList() {
@@ -61,6 +61,9 @@ export function getTrainsList(req: express.Request, res: express.Response) {
 export async function getTrainsListForPost(req: express.Request, res: express.Response, trainTimetables: IEdrServerTrain[]) {
     try {
         const { serverCode, post } = req.params;
+        if (!post || typeof post !== 'string' || trainTimetables == undefined) {
+            return;
+        }
         const e = await selfClient.get(`trains/${serverCode}`);
         const trainList = (e.data as Train[]);
         return res
@@ -70,9 +73,9 @@ export async function getTrainsListForPost(req: express.Request, res: express.Re
                 const trainTimetable = trainTimetables.find(timetable => timetable.trainNoLocal === train.TrainNoLocal);
                 if (trainTimetable !== undefined) {
                     // TODO: This needs refactoring when new stations get lumped together like Glowny
-                    const internalIds = POSTS[post];
-                    const postsInTimetable = trainTimetable.timetable.filter(checkpoint => internalIds.includes(parseInt(checkpoint.pointId)));
-                    const hasTrainLeftThePost = postsInTimetable !== undefined && postsInTimetable.length > 0 ? train?.TrainData.VDDelayedTimetableIndex > postsInTimetable[postsInTimetable.length - 1].indexOfPoint : true;
+                    const internalIds = POSTS[post] ?? [];
+                    const postsInTimetable = trainTimetable.timetable.filter(checkpoint => internalIds.includes(Number.parseInt(checkpoint.pointId)));
+                    const hasTrainLeftThePost = postsInTimetable !== undefined && postsInTimetable.length > 0 ? train?.TrainData.VDDelayedTimetableIndex > (postsInTimetable.at(-1)?.indexOfPoint ?? -1) : true;
                     if (hasTrainLeftThePost) {
                         return {
                             ...train,
@@ -92,7 +95,7 @@ export async function getTrainsListForPost(req: express.Request, res: express.Re
                         distanceFromStation: null,
                     };
                 }
-                
+
             })).catch(reason => console.log(reason)));
     } catch {
         return res.sendStatus(500);
@@ -111,12 +114,14 @@ export function getServerTz(req: express.Request, res: express.Response) {
 
 export function getServerTime(req: express.Request, res: express.Response) {
     const { serverCode } = req.params;
+    if (typeof serverCode !== 'string') {
+        return;
+    }
+
     const cachedTimeData = timeList[serverCode];
     if (cachedTimeData === undefined || cachedTimeData[0] >= 120) {
         return simrailClient.get(`gettime?serverCode=${req.params['serverCode']}`, BASE_AWS_API)?.then((e) => {
-            if (timeList[serverCode] === undefined) {
-                timeList[serverCode] = [0, 0];
-            }
+            timeList[serverCode] ??= [0, 0];
 
             timeList[serverCode][0] = 0;
             timeList[serverCode][1] = e.data;
@@ -142,18 +147,18 @@ export function getPlayer(req: express.Request, res: express.Response) {
     }
 
     return axios
-    .get(`https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v2/?key=${STEAM_API_KEY}&format=json&steamids=${req.params.steamId}`)
-    .then((response) => {
-        if (response.status === 200) {
-            return res
-                .setHeader("Cache-control", 'public, max-age=86400')
-                .send(response.data.response.players?.[0] as ISteamUser);
-        } else {
+        .get(`https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v2/?key=${STEAM_API_KEY}&format=json&steamids=${req.params.steamId}`)
+        .then((response) => {
+            if (response.status === 200) {
+                return res
+                    .setHeader("Cache-control", 'public, max-age=86400')
+                    .send(response.data.response.players?.[0] as ISteamUser);
+            } else {
+                return res.sendStatus(500);
+            }
+        }).catch(() => {
             return res.sendStatus(500);
-        }
-    }).catch(() => {
-        return res.sendStatus(500);
-    });
+        });
 }
 
 // This endpoint has a very heavy rate limit (Absolute max. of 1 req./30s/server, ideally 1 req./min), hence the strict client

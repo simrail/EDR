@@ -1,5 +1,11 @@
 # Simrail Community EDR Changelog
 
+## *2.8 - UNRELEASED*
+
+### Other
+
+- Codebase maintenance
+
 ## *2.7 - 2025-05-18*
 
 ### Changes and features
