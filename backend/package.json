@@ -13,14 +13,14 @@
   "author": "DKFN & Tallyrald",
   "license": "MIT",
   "dependencies": {
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
     "axios-rate-limit": "^1.9.0",
     "cheerio": "*",
     "compression": "^1.8.2",
     "cors": "^2.8.6",
     "cron": "^4.4.2",
     "express": "^5.3.0",
-    "helmet": "^8.3.0",
+    "helmet": "^9.0.0",
     "lodash": "^4.18.1",
     "morgan": "^1.12.1",
     "pg": "^8.23.1"
@@ -30,7 +30,7 @@
     "@types/compression": "^1.8.1",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
-    "@types/lodash": "^4.17.27",
+    "@types/lodash": "^4.17.28",
     "@types/morgan": "^1.9.10",
     "@types/pg": "^8.23.1",
     "typescript": "^6.0.3"
