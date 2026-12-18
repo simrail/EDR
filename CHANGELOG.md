@@ -2,6 +2,11 @@
 
 ## *2.8 - UNRELEASED*
 
+### Changes and features
+
+- Added support for Adampol, Chełm, Dęblin, Jaszczów, Lublin Główny, Minkowice, Motycz, Nałęczów, Puławy, Puławy Azoty, Rejowiec, Świdnik, Trawniki, Zawadówka, Baby, Bełchów, Gajewniki, Glinnik, Głowno, Jackowice, Łask, Łódź Chojny, Łódź Kaliska, Łódź Lublinek, Łowicz Główny, Łowicz Przedmieście, Pabianice, Retkinia, Rokiciny, Stara Wieś, Witonia, Zduńska Wola, Zgierz, Zgierz Północ
+- Added search bar to dispatch post selection
+
 ### Other
 
 - Codebase maintenance

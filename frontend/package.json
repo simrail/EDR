@@ -1,6 +1,6 @@
 {
   "name": "better-dispatch",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "private": true,
   "dependencies": {
     "@vitejs/plugin-react": "^6.3.1",
