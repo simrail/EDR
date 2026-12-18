@@ -1,18 +1,18 @@
 import React from "react";
-import {Table} from "flowbite-react";
-import {nowUTC} from "../../utils/date";
+import { TableRow } from "flowbite-react";
+import { nowUTC } from "../../utils/date";
 import { getDateWithHourAndMinutes } from "../functions/timeUtils";
-import {configByType} from "../../config/trains";
-import {FilterConfig} from "..";
+import { configByType } from "../../config/trains";
+import { FilterConfig } from "..";
 import { DetailedTrain } from "../functions/trainDetails";
 import { format, subMinutes } from "date-fns";
-import {TrainInfoCell} from "./Cells/TrainInfoCell";
-import {TrainTypeCell} from "./Cells/TrainTypeCell";
-import {TrainArrivalCell} from "./Cells/TrainArrivalCell";
-import {TrainFromCell} from "./Cells/TrainFromCell";
-import {TrainPlatformCell} from "./Cells/TrainPlatformCell";
-import {TrainDepartureCell} from "./Cells/TrainDepartureCell";
-import {TrainToCell} from "./Cells/TrainToCell";
+import { TrainInfoCell } from "./Cells/TrainInfoCell";
+import { TrainTypeCell } from "./Cells/TrainTypeCell";
+import { TrainArrivalCell } from "./Cells/TrainArrivalCell";
+import { TrainFromCell } from "./Cells/TrainFromCell";
+import { TrainPlatformCell } from "./Cells/TrainPlatformCell";
+import { TrainDepartureCell } from "./Cells/TrainDepartureCell";
+import { TrainToCell } from "./Cells/TrainToCell";
 import { ISteamUser } from "../../config/ISteamUser";
 import { StationConfig } from "../../config/stations";
 import { TimeTableRow } from "../../customTypes/TimeTableRow";
@@ -30,7 +30,7 @@ type Props = {
     thirdColRef: any,
     headerFourthColRef: any,
     headerFifthColRef: any,
-    headerSixthhColRef: any,
+    headerSixthColRef: any,
     headerSeventhColRef: any,
     playSoundNotification: any,
     isWebpSupported: boolean,
@@ -41,9 +41,9 @@ type Props = {
     postCfg: StationConfig;
 }
 
-const TableRow: React.FC<Props> = (
-    {setModalTrainId, ttRow, trainDetails, serverTime,
-        firstColRef, secondColRef, thirdColRef, headerFourthColRef, headerFifthColRef, headerSixthhColRef, headerSeventhColRef,
+const TrainTableRow: React.FC<Props> = (
+    { setModalTrainId, ttRow, trainDetails, serverTime,
+        firstColRef, secondColRef, thirdColRef, headerFourthColRef, headerFifthColRef, headerSixthColRef, headerSeventhColRef,
         playSoundNotification, isWebpSupported, streamMode, setTimetableTrainId, filterConfig,
         serverCode, players, postCfg
     }: Props
@@ -71,15 +71,15 @@ const TableRow: React.FC<Props> = (
 
     if (filterConfig.onlyApproaching && (trainHasPassedStation || !trainDetails)) return null;
     if (filterConfig.maxRange && trainDetails?.distanceFromStation > filterConfig.maxRange) return null;
-    const expectedArrivalIninutes = (expectedArrival.getHours() * 60 + expectedArrival.getMinutes()) - (dateNow.getHours() * 60 + dateNow.getMinutes());
-    if (filterConfig.maxTime && Math.abs(expectedArrivalIninutes) > filterConfig.maxTime) return null;
+    const expectedArrivalInMinutes = (expectedArrival.getHours() * 60 + expectedArrival.getMinutes()) - (dateNow.getHours() * 60 + dateNow.getMinutes());
+    if (filterConfig.maxTime && Math.abs(expectedArrivalInMinutes) > filterConfig.maxTime) return null;
 
 
-    return <Table.Row
+    return <TableRow
         className={`
             dark:text-gray-100 light:text-gray-800 hover:bg-gray-200 dark:hover:bg-gray-600 
             ${trainHasPassedStation || !trainDetails ? 'opacity-50' : 'opacity-100'}
-        `} data-timeoffset={Math.abs(parseInt(format(dateNow, "HHmm")) - parseInt(format(ttRow.scheduledArrivalObject, 'HHmm')))}
+        `} data-timeoffset={Math.abs(Number.parseInt(format(dateNow, "HHmm")) - Number.parseInt(format(ttRow.scheduledArrivalObject, 'HHmm')))}
     >
         <TrainInfoCell
             ttRow={ttRow}
@@ -111,11 +111,11 @@ const TableRow: React.FC<Props> = (
             arrivalTimeDelay={arrivalTimeDelay}
         />
         <TrainFromCell headerFourthColRef={headerFourthColRef} ttRow={ttRow} secondaryPostData={secondaryPostData}
-                       streamMode={streamMode} />
+            streamMode={streamMode} />
         <TrainPlatformCell ttRow={ttRow} headerFifthColRef={headerFifthColRef} secondaryPostData={secondaryPostData}
-                           streamMode={streamMode} />
+            streamMode={streamMode} />
         <TrainDepartureCell
-            headerSixthhColRef={headerSixthhColRef}
+            headerSixthColRef={headerSixthColRef}
             ttRow={ttRow}
             trainHasPassedStation={trainHasPassedStation}
             trainMustDepart={trainMustDepart}
@@ -124,12 +124,12 @@ const TableRow: React.FC<Props> = (
             isTrainOffline={!trainDetails}
         />
         <TrainToCell ttRow={ttRow} headerSeventhColRef={headerSeventhColRef} secondaryPostData={secondaryPostData}
-                     streamMode={streamMode} trainDetails={trainDetails}/>
-    </Table.Row>
+            streamMode={streamMode} trainDetails={trainDetails} />
+    </TableRow>
 }
 
-export default React.memo(TableRow, (prevProps, nextProps) => {
+export default React.memo(TrainTableRow, (prevProps, nextProps) => {
     return JSON.stringify(prevProps.trainDetails) === JSON.stringify(nextProps.trainDetails)
-    && JSON.stringify(prevProps.ttRow) === JSON.stringify(nextProps.ttRow)
-    && JSON.stringify(prevProps.filterConfig) === JSON.stringify(nextProps.filterConfig)
+        && JSON.stringify(prevProps.ttRow) === JSON.stringify(nextProps.ttRow)
+        && JSON.stringify(prevProps.filterConfig) === JSON.stringify(nextProps.filterConfig)
 })

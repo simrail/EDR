@@ -1,4 +1,4 @@
-import {postConfig} from "../config/stations";
+import { postConfig } from "../config/stations";
 import { ExtendedStationConfig } from "../EDR/functions/trainDetails";
 
 /**
@@ -170,7 +170,7 @@ const ZA_BO_PO = {
 }
 
 // Gora
-const GW  = {
+const GW = {
     ...postConfig.GW,
     left: "ZA_BO_PO",
     right: "PS"
@@ -560,7 +560,7 @@ const SOM = {
 
 // The stackmap is used as a drop in replacement because JS has no pointers (well quircky ones)
 // So its better to use a hashmap since its still O(1) access
-export const pathFind_stackMap: {[k: string]: ExtendedStationConfig} = {
+export const pathFind_stackMap: { [k: string]: ExtendedStationConfig } = {
     // Line 1 Kato -> Warso
     KZ: KZ,
     KO: KO,

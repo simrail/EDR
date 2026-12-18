@@ -24,7 +24,7 @@ export function haversine(coords1: [number, number], coords2: [number, number], 
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     let d = R * c;
 
-    if(isMiles) d /= 1.60934;
+    if (isMiles) d /= 1.60934;
 
     return d;
 }

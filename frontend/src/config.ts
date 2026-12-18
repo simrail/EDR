@@ -10,11 +10,11 @@ import OVER_WEIGHT from './images/icons/png/overweight.png';
 import HIGH_RISK from './images/icons/png/highrisk.png';
 import DANGEROUS from './images/icons/png/dangerous.png';
 import SPECIAL_CARGO from './images/icons/png/specialcargo.png';
-import LAYOVER_WEBP from "./images/icons/png/layover.png";
-import TRACK_WEBP from './images/icons/png/track.png';
-import RIGHT_ARROW_WEBP from './images/icons/png/right-chevron.png';
-import BELL_WEBP from './images/icons/png/bell.png';
-import CHECK_WEBP from './images/icons/png/check.png';
+import LAYOVER_WEBP from "./images/icons/webp/layover.webp";
+import TRACK_WEBP from './images/icons/webp/track.webp';
+import RIGHT_ARROW_WEBP from './images/icons/webp/right-chevron.webp';
+import BELL_WEBP from './images/icons/webp/bell.webp';
+import CHECK_WEBP from './images/icons/webp/check.webp';
 import QUALITY_TRACK_WEBP from './images/icons/webp/quality.webp';
 import OVER_GAUGE_WEBP from './images/icons/webp/overgauge.webp';
 import OVER_WEIGHT_WEBP from './images/icons/webp/overweight.webp';
@@ -124,11 +124,11 @@ import ZP_WEBP from "./images/posts/webp/Zakowice_Poludniowe.webp";
 import ZR_WEBP from "./images/posts/webp/Zyrardow.webp";
 import ZS_WEBP from "./images/posts/webp/Zastow.webp";
 
-import { GB, FR, PL, CZ, ES, DE, UA, IT, CN, PT, HU, NL, EU} from 'country-flag-icons/string/3x2'
+import { GB, FR, PL, CZ, ES, DE, UA, IT, CN, PT, HU, NL, EU } from 'country-flag-icons/string/3x2'
 
 export const LOGGING = false;
 
-export const countriesFlags: {[k: string]: string} = {
+export const countriesFlags: { [k: string]: string } = {
     CN,
     CZ,
     DE,
@@ -144,7 +144,7 @@ export const countriesFlags: {[k: string]: string} = {
     EU,
 }
 
-export const optimizedPostsImagesMap: {[k: string]: string} = {
+export const optimizedPostsImagesMap: { [k: string]: string } = {
     B: BN,
     BO,
     BR,
@@ -197,7 +197,7 @@ export const optimizedPostsImagesMap: {[k: string]: string} = {
     ZW: ZA,
 }
 
-export const optimizedPostsWebpImagesMap: {[k: string]: string} = {
+export const optimizedPostsWebpImagesMap: { [k: string]: string } = {
     B: BN_WEBP,
     BO: BO_WEBP,
     BR: BR_WEBP,
@@ -250,7 +250,7 @@ export const optimizedPostsWebpImagesMap: {[k: string]: string} = {
     ZW: ZA_WEBP,
 }
 
-export const edrImagesMap : {[k: string]: string} = {
+export const edrImagesMap: { [k: string]: string } = {
     LAYOVER,
     TRACK,
     RIGHT_ARROW,
@@ -264,7 +264,7 @@ export const edrImagesMap : {[k: string]: string} = {
     SPECIAL_CARGO
 }
 
-export const edrWebpImagesMap : {[k: string]: string} = {
+export const edrWebpImagesMap: { [k: string]: string } = {
     LAYOVER: LAYOVER_WEBP,
     TRACK: TRACK_WEBP,
     RIGHT_ARROW: RIGHT_ARROW_WEBP,

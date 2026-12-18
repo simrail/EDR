@@ -1,4 +1,4 @@
-import {getTimeDelay} from "../timeUtils";
+import { getTimeDelay } from "../timeUtils";
 describe("Time utils", () => {
     it("Calculates a simple delay on the same day", () => {
         const dateNow = new Date(2009, 12, 31, 23, 15);
@@ -8,7 +8,7 @@ describe("Time utils", () => {
     })
 
     it("Calculates an earlyness when the now is in next day and expected is previous day", () => {
-        const dateNow =  new Date(2010, 1, 2, 0, 15);
+        const dateNow = new Date(2010, 1, 2, 0, 15);
         const dateExpected = new Date(2010, 1, 1, 23, 15);
         const delayTime = getTimeDelay(dateNow, dateExpected);
         expect(delayTime).toBe(60);

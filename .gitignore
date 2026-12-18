@@ -15,6 +15,7 @@
 
 # production
 /frontend/build
+/frontend/dist
 
 # Processor
 /data-processor/node_modules

@@ -1,15 +1,15 @@
 import React from "react";
-import {GraphModal, GraphModalProps} from "./Modal";
-import GraphContent, {GraphProps} from "./Graph";
+import { GraphModal, GraphModalProps } from "./Modal";
+import GraphContent, { GraphProps } from "./Graph";
 
 type Props = {
     fullScreenMode: boolean;
     serverCode: string | undefined;
 } & Omit<GraphModalProps & GraphProps, 'children'>
 const Graph: React.FC<Props> = (props) => {
-    const {serverTime, timetable, post, serverCode} = props;
-    const {isOpen, onClose} = props;
-    const graphBody = <GraphContent serverTime={serverTime} timetable={timetable} post={post} serverCode={serverCode}/>
+    const { serverTime, timetable, post, serverCode } = props;
+    const { isOpen, onClose } = props;
+    const graphBody = <GraphContent serverTime={serverTime} timetable={timetable} post={post} serverCode={serverCode} />
 
     return props.fullScreenMode ? <div className="h-screen w-screen">{graphBody}</div> : <GraphModal isOpen={isOpen} onClose={onClose}>{graphBody}</GraphModal>
 }

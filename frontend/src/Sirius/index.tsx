@@ -1,41 +1,43 @@
 import React, { useEffect } from "react";
-import * as FlexLayout from "flexlayout-react";
-import {NavigateFunction, useNavigate, useParams} from "react-router-dom";
-import {getServerTime, getTrains, getTrainTimetable, getTzOffset} from "../api/api";
-import {Spinner} from "flowbite-react";
-import {SiriusHeader} from "./Header";
+// @ts-expect-error nodenext module resolution can't find the type, because of missing .js extensions within the library exports
+import { Model, Layout } from "flexlayout-react";
+// @ts-expect-error nodenext module resolution can't find the type, because of missing .js extensions within the library exports
+import type { IJsonModel, TabNode } from "flexlayout-react";
+import { NavigateFunction, useNavigate, useParams } from "react-router-dom";
+import { getServerTime, getTrains, getTrainTimetable, getTzOffset } from "../api/api";
+import { Spinner } from "flowbite-react";
+import { SiriusHeader } from "./Header";
 import _keyBy from "lodash/keyBy";
-import {TrainTimetable} from "./TrainTimetable";
+import { TrainTimetable } from "./TrainTimetable";
 import { TrainDetails } from "./TrainDetails";
 import { Train } from "@simrail/types";
-import {postConfig, postToInternalIds, StationConfig} from "../config/stations";
 import { useTranslation } from "react-i18next";
 import { enqueueSnackbar } from "notistack";
 
 export type TrainTimeTableRow = {
     indexOfPoint: number,
-	nameForPerson: string,
-	pointId: string,
-	displayedTrainNumber: string,
-	arrivalTime: string | null,
-	actualArrivalTime: string | null,
-	departureTime: string | null,
-	actualDepartureTime: string | null,
-	isStoped: boolean,
-	stopDuration: number,
-	isActive: boolean,
-	isConfirmed: boolean,
-	confirmedBy: number,
-	plannedStop: number,
-	timetableType: number,
+    nameForPerson: string,
+    pointId: string,
+    displayedTrainNumber: string,
+    arrivalTime: string | null,
+    actualArrivalTime: string | null,
+    departureTime: string | null,
+    actualDepartureTime: string | null,
+    isStoped: boolean,
+    stopDuration: number,
+    isActive: boolean,
+    isConfirmed: boolean,
+    confirmedBy: number,
+    plannedStop: number,
+    timetableType: number,
     stopTypeNumber: number,
-	leftTrack: boolean,
-	line: number,
-	platform: string | null,
-	track: number | null,
-	trainType: string,
-	mileage: number,
-	maxSpeed: number,
+    leftTrack: boolean,
+    line: number,
+    platform: string | null,
+    track: number | null,
+    trainType: string,
+    mileage: number,
+    maxSpeed: number,
     actualArrivalObject: Date,
     actualDepartureObject: Date,
     scheduledArrivalObject: Date,
@@ -52,12 +54,12 @@ export type TrainTimeTableRow = {
 const fetchTrain = (trainNumber: string, serverCode: string, setTrain: (t: Train) => void, navigate: NavigateFunction) => getTrains(serverCode).then((trains) => {
     const keyedTrains = _keyBy(trains, 'TrainNoLocal');
     if (keyedTrains[trainNumber] === undefined) {
-        navigate(`/${serverCode}/trains/`);
+        void navigate(`/${serverCode}/trains/`);
     }
     setTrain(keyedTrains[trainNumber]);
 });
 
-const driverViewLayout: FlexLayout.IJsonModel = {
+const driverViewLayout: IJsonModel = {
     global: {
         tabEnableRename: false,
     },
@@ -122,16 +124,15 @@ type Props = {
     isWebpSupported: boolean,
 }
 
-const Sirius: React.FC<Props> = ({isWebpSupported}) => {
+const Sirius: React.FC<Props> = ({ isWebpSupported }) => {
     const [autoScroll, setAutoScroll] = React.useState(true);
     const [showSpeedLimits, setShowSpeedLimits] = React.useState(false);
     const [serverTzOffset, setServerTzOffset] = React.useState<number>();
     const [trainTimetable, setTrainTimetable] = React.useState<TrainTimeTableRow[] | undefined>();
     const [train, setTrain] = React.useState<Train | undefined>();
-    const [model, setModel] = React.useState<FlexLayout.Model>();
-    const [allStationsInPath, setAllStationsInPath] = React.useState<StationConfig[] | undefined>();
+    const [model, setModel] = React.useState<Model>();
     const [serverTime, setServerTime] = React.useState<number | undefined>();
-    const {trainNumber, serverCode} = useParams();
+    const { trainNumber, serverCode } = useParams();
     const { t } = useTranslation();
     const [mapLink, setMapLink] = React.useState<number>(() => {
         const saved = localStorage.getItem("map");
@@ -139,19 +140,19 @@ const Sirius: React.FC<Props> = ({isWebpSupported}) => {
         return initialValue || 0;
     });
     const navigate = useNavigate();
-    
+
     useEffect(() => {
         localStorage.setItem("map", JSON.stringify(mapLink));
     }, [mapLink]);
 
     React.useEffect(() => {
         if (!trainNumber || !serverCode) return;
-        getTrainTimetable(trainNumber, serverCode).then(setTrainTimetable);
-        getTzOffset(serverCode).then(setServerTzOffset);
+        getTrainTimetable(trainNumber, serverCode).then(setTrainTimetable).catch(() => { });
+        getTzOffset(serverCode).then(setServerTzOffset).catch(() => { });
         setTimeout(() => getServerTime(serverCode).then(setServerTime), 1000);
-        fetchTrain(trainNumber, serverCode, setTrain, navigate);
+        fetchTrain(trainNumber, serverCode, setTrain, navigate).catch(() => { });
         const intervalId = window.setInterval(() => {
-            fetchTrain(trainNumber, serverCode, setTrain, navigate);
+            fetchTrain(trainNumber, serverCode, setTrain, navigate).catch(() => { });
         }, 10000);
         return () => window.clearInterval(intervalId);
     }, [trainNumber, serverCode, navigate]);
@@ -160,41 +161,29 @@ const Sirius: React.FC<Props> = ({isWebpSupported}) => {
     React.useEffect(() => {
         window.serverTimeRefreshWebWorkerId = window.setInterval(() => {
             if (!serverCode) return;
-            getServerTime(serverCode).then(setServerTime);
+            getServerTime(serverCode).then(setServerTime).catch(() => { });
         }, 120000);
         if (!window.serverTimeRefreshWebWorkerId) {
             enqueueSnackbar(t('APP_fatal_error'), { preventDuplicate: true, variant: 'error', autoHideDuration: 10000 });
             return;
         }
         return () => window.clearInterval(window.serverTimeRefreshWebWorkerId);
-        // eslint-disable-next-line
     }, [serverCode]);
-
-    React.useEffect(() => {
-        if (!trainTimetable) return;
-        const allStationsInPath = trainTimetable
-            .map((ttRow) => ttRow.nameForPerson)
-            .map((stationName) => postToInternalIds[encodeURIComponent(stationName)])
-            .filter((sc) => !!sc)
-            .map((sc) => postConfig[sc.id])
-        setAllStationsInPath(allStationsInPath);
-
-    }, [trainTimetable]);
 
     React.useEffect(() => {
         resetLayout();
     }, []);
-    
+
     const resetLayout = () => {
-        setModel(FlexLayout.Model.fromJson(driverViewLayout));
+        setModel(Model.fromJson(driverViewLayout));
     };
 
-    const factory = (node: FlexLayout.TabNode) => {
+    const factory = (node: TabNode) => {
         const component = node.getId();
-        if (component === "timeline-layout" && trainTimetable && train && allStationsInPath) {
+        if (component === "timeline-layout" && trainTimetable && train) {
             return (
                 <>
-                    <div style={{position: "sticky", top: 0}} className="w-full py-2 bg-gray-200 text-white shadow-md dark:bg-slate-600 z-10">
+                    <div style={{ position: "sticky", top: 0 }} className="w-full py-2 bg-gray-200 text-white shadow-md dark:bg-slate-600 z-10">
                         <div className="flex items-center justify-between px-4 max-w-screen">
                             <div className="flex flex-col">
                                 <span>{t('DRIVER_DETAILS_header_line')}</span>
@@ -217,7 +206,6 @@ const Sirius: React.FC<Props> = ({isWebpSupported}) => {
                         autoScroll={autoScroll}
                         trainTimetable={trainTimetable}
                         train={train}
-                        allStationsInpath={allStationsInPath}
                         isWebpSupported={isWebpSupported}
                         serverCode={serverCode}
                         showSpeedLimits={showSpeedLimits}
@@ -248,7 +236,7 @@ const Sirius: React.FC<Props> = ({isWebpSupported}) => {
                 <SiriusHeader resetLayout={resetLayout} autoScroll={autoScroll} setAutoScroll={setAutoScroll} setShowSpeedLimits={setShowSpeedLimits} showSpeedLimits={showSpeedLimits} serverCode={serverCode} trainNumber={trainNumber} trainDetails={train} serverTzOffset={serverTzOffset} serverTime={serverTime} setMapLink={setMapLink} />
                 {model && (
                     <div className="relative h-[calc(100vh-40px)]">
-                        <FlexLayout.Layout model={model} factory={factory} realtimeResize={true} />
+                        <Layout model={model} factory={factory} realtimeResize={true} />
                     </div>
                 )}
             </div>

@@ -15,7 +15,7 @@ type ExtraStationConfig = {
 
 export type ExtendedStationConfig = StationConfig & ExtraStationConfig;
 
-export const getTrainDetails = (previousTrains: React.MutableRefObject<{[k: string]: DetailedTrain;} | null>, trainTimetables: Dictionary<TrainTimeTableRow[]>, dateNow: Date) =>(t: ExtendedTrain) => {
+export const getTrainDetails = (previousTrains: React.RefObject<{ [k: string]: DetailedTrain; } | null>, trainTimetables: Dictionary<TrainTimeTableRow[]>, dateNow: Date) => (t: ExtendedTrain) => {
     const previousTrainData = previousTrains.current?.[t.TrainNoLocal as string];
     let lastDelay = previousTrainData?.lastDelay;
     if (previousTrainData?.TrainData && previousTrainData?.TrainData.VDDelayedTimetableIndex < t.TrainData.VDDelayedTimetableIndex) {
@@ -25,7 +25,8 @@ export const getTrainDetails = (previousTrains: React.MutableRefObject<{[k: stri
         }
     }
 
-    return {...t,
+    return {
+        ...t,
         timetable: trainTimetables[t.TrainNoLocal],
         lastDelay,
     } as DetailedTrain

@@ -12,17 +12,19 @@ export const ServerCard: React.FC<Props> = ({ server, itemType }) => {
     const serverCountryCode = server.ServerCode.slice(0, 2);
     const flag = countriesFlags[serverCountryCode.toUpperCase()];
     const serverCardPath = server.ServerCode && server.IsActive ? `/${server.ServerCode}` : '';
-    
+
     const textTooLong = (text: string) => {
-        const regex = /\[(.*?)\]/g;
+        const regex = /\[([\w\s]*)\]/g;
         const match = text.match(regex);
         const result = text.replace(regex, "");
 
         return {
             mainText: result,
-            secondaryText: match && match[0].replace("[", "").replace("]", "")
+            secondaryText: match?.[0].replace("[", "").replace("]", "")
         };
     }
+
+    const serverNameMatch = textTooLong(server.ServerName);
 
     return itemType === 'item-list' ? (
         <li className="w-[200px]">
@@ -33,10 +35,10 @@ export const ServerCard: React.FC<Props> = ({ server, itemType }) => {
                 </div>
                 <div className="min-w-0 flex flex-wrap text-left">
                     <p className="text-sm font-medium truncate w-full">
-                        {textTooLong(server.ServerName).mainText}
+                        {serverNameMatch.mainText}
                     </p>
                     <p className="text-sm font-medium truncate w-full">
-                        {textTooLong(server.ServerName).secondaryText}
+                        {serverNameMatch.secondaryText}
                     </p>
                 </div>
             </Link>
@@ -46,10 +48,10 @@ export const ServerCard: React.FC<Props> = ({ server, itemType }) => {
             <span className="child:w-full child:h-auto child:rounded-t-lg" dangerouslySetInnerHTML={{ __html: flag?.toString() }} />
             <span className="p-2 flex flex-wrap w-full justify-center items-center text-sm initial child:hover:opacity-100">
                 <span className={`inline-flex mr-2 w-2 basis-2 shrink-0 grow-0 h-2 text-xs font-bold ${server.IsActive ? 'bg-green-400' : 'bg-red-600'} rounded-full dark:border-gray-900`}></span>
-                <span>{textTooLong(server.ServerName).mainText}</span>
-                {textTooLong(server.ServerName).secondaryText && (
+                <span>{serverNameMatch.mainText}</span>
+                {serverNameMatch.secondaryText && (
                     <span className="transition-all opacity-0 p-2 text-sm text-blue-800 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400 text-xs font-medium absolute top-0 left-0 right-0 bottom-0 flex items-center">
-                        {textTooLong(server.ServerName).secondaryText}
+                        {serverNameMatch.secondaryText}
                     </span>
                 )}
             </span>

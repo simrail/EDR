@@ -15,16 +15,16 @@ export type StationConfig = {
     secondaryPosts?: string[]
 }
 
-type StationNeighbours = {
+type StationNeighbors = {
     down?: Array<StationId>
     left?: Array<StationId>;
     right?: Array<StationId>;
     up?: Array<StationId>;
 }
 
-export const dispatchDirections: NumericDictionary<StationNeighbours> = {
+export const dispatchDirections: NumericDictionary<StationNeighbors> = {
     [StationId.katowice_zawodzie]: {
-        left: [StationId.sosnowiec_gl__pzs_r52, StationId.szabelnia, StationId.katowice_szopienice_poludniowe],
+        left: [StationId.sosnowiec_gl__pzs_r52, StationId.katowice_szopienice_poludniowe],
         right: [StationId.katowice]
     },
     [StationId.sosnowiec_gl__pzs_r52]: {
@@ -46,41 +46,41 @@ export const dispatchDirections: NumericDictionary<StationNeighbours> = {
         right: [StationId.dabrowa_gornicza_zabkowice, StationId.dabrowa_gornicza_golonog]
     },
     [StationId.dabrowa_gornicza_zabkowice]: {
-        left: [StationId.dabrowa_gornicza, StationId.dabrowa_gornicza_huta_katowice_r7, StationId.dabrowa_gornicza_huta_katowice, StationId.dabrowa_gornicza_golonog, StationId.dabrowa_gornicza_zabkowice_gtb, StationId.dabrowa_gornicza_pogoria],
-        right: [StationId.dabrowa_gornicza_zabkowice_dza, StationId.dabrowa_gorn__zabkowice_dza_r_47, StationId.lazy_lc]
+        left: [StationId.dabrowa_gornicza, StationId.dabrowa_gornicza_huta_katowice, StationId.dabrowa_gornicza_golonog, StationId.dabrowa_gornicza_zabkowice_gtb, StationId.dabrowa_gornicza_pogoria],
+        right: [StationId.dabrowa_gornicza_zabkowice_dza, StationId.lazy_lc]
     },
     [StationId.lazy]: {
         left: [StationId.lazy_lc],
-        right: [StationId.lazy_la, StationId.lazy_r52, StationId.lazy_grupa_weglarkowa_lgw]
+        right: [StationId.lazy_la, StationId.lazy_grupa_weglarkowa_lgw]
     },
     [StationId.lazy_la]: {
-        left: [StationId.lazy, StationId.lazy_r52],
-        right: [StationId.zawiercie, StationId.zawiercie_gt],
+        left: [StationId.lazy],
+        right: [StationId.zawiercie],
     },
     [StationId.lazy_lc]: {
         left: [StationId.lazy],
-        right: [StationId.dabrowa_gornicza_zabkowice, StationId.dabrowa_gornicza_zabkowice_dza, StationId.dabrowa_gorn__zabkowice_dza_r_47, StationId.przemiarki, StationId.wiesiolka]
+        right: [StationId.dabrowa_gornicza_zabkowice, StationId.dabrowa_gornicza_zabkowice_dza, StationId.przemiarki, StationId.wiesiolka]
     },
     [StationId.zawiercie]: {
-        left: [StationId.lazy_la, StationId.zawiercie_gt],
-        right: [StationId.myszkow, StationId.myszkow_gt, StationId.gora_wlodowska, StationId.zawiercie_borowe_pole]
+        left: [StationId.lazy_la],
+        right: [StationId.myszkow, StationId.gora_wlodowska, StationId.zawiercie_borowe_pole]
     },
     [StationId.gora_wlodowska]: {
         left: [StationId.zawiercie],
-        right: [StationId.psary, StationId.psary_roz_40]
+        right: [StationId.psary]
     },
     [StationId.psary]: {
-        down: [StationId.starzyny, StationId.starzyny_r5, StationId.psary_roz_40],
+        down: [StationId.starzyny],
         left: [StationId.gora_wlodowska],
         right: [StationId.knapowka]
     },
     [StationId.knapowka]: {
-        down: [StationId.czarnca, StationId.czarnca_, StationId.knapowka_r2],
+        down: [StationId.czarnca],
         left: [StationId.psary],
         right: [StationId.wloszczowa_polnoc]
     },
     [StationId.wloszczowa_polnoc]: {
-        left: [StationId.knapowka, StationId.knapowka_r2],
+        left: [StationId.knapowka],
         right: [StationId.olszamowice],
         up: [StationId.zelislawice]
     },
@@ -99,12 +99,12 @@ export const dispatchDirections: NumericDictionary<StationNeighbours> = {
     [StationId.idzikowice]: {
         down: [StationId.radzice],
         left: [StationId.opoczno_poludnie],
-        right: [StationId.strzalki, StationId.idzikowice_roz_18],
+        right: [StationId.strzalki],
         up: [StationId.radzice_pzs_r31],
     },
     [StationId.grodzisk_mazowiecki]: {
-        left: [StationId.pruszkow, StationId.milanowek, StationId.grodzisk_maz__r58],
-        right: [StationId.zyrardow, StationId.korytow, StationId.grodzisk_mazowiecki_r64]
+        left: [StationId.pruszkow, StationId.milanowek],
+        right: [StationId.zyrardow, StationId.korytow]
     },
     [StationId.sosnowiec_poludniowy]: {
         left: [StationId.sosnowiec_glowny],
@@ -112,8 +112,8 @@ export const dispatchDirections: NumericDictionary<StationNeighbours> = {
         down: [StationId.sosnowiec_gl__pzs_r52]
     },
     [StationId.dabrowa_gornicza_wschodnia]: {
-        left: [StationId.dabr_gor_strzem__r75, StationId.dabrowa_gornicza_strzemieszyce, StationId.dorota],
-        right: [StationId.slawkow, StationId.koziol_r12, StationId.koziol]
+        left: [StationId.dabrowa_gornicza_strzemieszyce, StationId.dorota],
+        right: [StationId.slawkow, StationId.koziol]
     },
     [StationId.dorota]: {
         left: [StationId.juliusz, StationId.sosnowiec_maczki],
@@ -121,7 +121,7 @@ export const dispatchDirections: NumericDictionary<StationNeighbours> = {
     },
     [StationId.korytow]: {
         left: [StationId.szeligi],
-        right: [StationId.grodzisk_mazowiecki, StationId.grodzisk_maz__r58]
+        right: [StationId.grodzisk_mazowiecki]
     },
     [StationId.szeligi]: {
         left: [StationId.biala_rawska],
@@ -132,7 +132,7 @@ export const dispatchDirections: NumericDictionary<StationNeighbours> = {
         right: [StationId.szeligi]
     },
     [StationId.strzalki]: {
-        left: [StationId.idzikowice, StationId.idzikowice_roz_12],
+        left: [StationId.idzikowice],
         right: [StationId.biala_rawska]
     },
     [StationId.juliusz]: {
@@ -148,11 +148,11 @@ export const dispatchDirections: NumericDictionary<StationNeighbours> = {
         right: [StationId.dabrowa_gornicza_wschodnia]
     },
     [StationId.dabrowa_gornicza_huta_katowice]: {
-        left: [StationId.dabrowa_gornicza_strzemieszyce, StationId.dabrowa_gornicza_poludniowa, StationId.dabr_gor_strzem__r75],
-        right: [StationId.dabrowa_gornicza_zabkowice, StationId.dabrowa_gornicza_zabkowice_gtb, StationId.dabrowa_gornicza_huta_katowice_r7],
+        left: [StationId.dabrowa_gornicza_strzemieszyce, StationId.dabrowa_gornicza_poludniowa],
+        right: [StationId.dabrowa_gornicza_zabkowice, StationId.dabrowa_gornicza_zabkowice_gtb],
     },
     [StationId.sosnowiec_kazimierz]: {
-        left: [StationId.dabrowa_gornicza_strzemieszyce, StationId.dabr_gor_strzem__r75],
+        left: [StationId.dabrowa_gornicza_strzemieszyce],
         right: [StationId.sosnowiec_maczki, StationId.sosnowiec_dandowka, StationId.sosnowiec_kazimierz_pzs_skz1, StationId.sosnowiec_kazimierz_pzs_skz2],
     },
     [StationId.bukowno]: {
@@ -161,23 +161,23 @@ export const dispatchDirections: NumericDictionary<StationNeighbours> = {
     },
     [StationId.tunel]: {
         left: [StationId.kozlow],
-        right: [StationId.miechow, StationId.charsznica, StationId.tunel_r13],
+        right: [StationId.miechow, StationId.charsznica],
     },
     [StationId.kozlow]: {
-        left: [StationId.tunel, StationId.tunel_r13],
+        left: [StationId.tunel],
         right: [StationId.sprowa, StationId.sedziszow, StationId.klimontow],
     },
     [StationId.pruszkow]: {
-        left: [StationId.warszawa_wlochy, StationId.jozefinow, StationId.jozefinow_roz_2, StationId.piastow],
+        left: [StationId.warszawa_wlochy, StationId.jozefinow, StationId.piastow],
         right: [StationId.grodzisk_mazowiecki, StationId.parzniew],
     },
     [StationId.krakow_batowice]: {
         left: [StationId.dlubnia, StationId.raciborowice],
-        right: [StationId.krakow_mydlniki, StationId.krakow_przedmiescie],
+        right: [StationId.krakow_przedmiescie],
     },
     [StationId.krakow_przedmiescie]: {
         left: [StationId.krakow_batowice],
-        right: [StationId.krakow_przedmiescie_r3, StationId.krakow_olsza, StationId.krakow_glowny, StationId.krakow_glowny_kga],
+        right: [StationId.krakow_olsza, StationId.krakow_glowny, StationId.krakow_glowny_kga],
     },
     [StationId.miechow]: {
         left: [StationId.slomniki, StationId.kamienczyce],
@@ -189,7 +189,7 @@ export const dispatchDirections: NumericDictionary<StationNeighbours> = {
     },
     [StationId.raciborowice]: {
         left: [StationId.zastow],
-        right: [StationId.krakow_batowice, StationId.dlubnia, StationId.dlubnia_r2],
+        right: [StationId.krakow_batowice, StationId.dlubnia],
     },
     [StationId.slomniki]: {
         left: [StationId.niedzwiedz, StationId.slomniki_miasto],
@@ -200,19 +200,19 @@ export const dispatchDirections: NumericDictionary<StationNeighbours> = {
         right: [StationId.raciborowice],
     },
     [StationId.starzyny]: {
-        left: [StationId.kozlow, StationId.starzyny_r5, StationId.sprowa],
-        right: [StationId.koniecpol, StationId.psary, StationId.psary_roz_40],
+        left: [StationId.kozlow, StationId.sprowa],
+        right: [StationId.koniecpol, StationId.psary],
     },
     [StationId.galkowek]: {
         left: [StationId.koluszki_pzs_r145, StationId.zakowice, StationId.zakowice_poludniowe],
         right: [StationId.lodz_olechow_loc, StationId.justynow, StationId.lodz_andrzejow]
     },
     [StationId.koluszki]: {
-        left: [StationId.koluszki_r59, StationId.rogow],
-        right: [StationId.koluszki_r121, StationId.koluszki_pzs_r145, StationId.koluszki_pzs_r154]
+        left: [StationId.rogow],
+        right: [StationId.koluszki_pzs_r145, StationId.koluszki_pzs_r154]
     },
     [StationId.lodz_widzew]: {
-        left: [StationId.lodz_widzew_r9, StationId.lodz_widzew_pzs_r3],
+        left: [StationId.lodz_widzew_pzs_r3],
         right: [StationId.lodz_andrzejow]
     },
     [StationId.plycwia]: {
@@ -220,7 +220,7 @@ export const dispatchDirections: NumericDictionary<StationNeighbours> = {
         right: [StationId.plycwia_gt],
     },
     [StationId.rogow]: {
-        left: [StationId.wagry, StationId.koluszki, StationId.koluszki_r59],
+        left: [StationId.wagry, StationId.koluszki],
         right: [StationId.plycwia_gt, StationId.przylek_duzy]
     },
     [StationId.skierniewice]: {
@@ -233,12 +233,12 @@ export const dispatchDirections: NumericDictionary<StationNeighbours> = {
         up: [StationId.warszawa_golabki]
     },
     [StationId.zakowice_poludniowe]: {
-        left: [StationId.zakowice_pld_roz_5],
+        left: [],
         right: [StationId.galkowek]
     },
     [StationId.zyrardow]: {
         left: [StationId.radziwillow_mazowiecki, StationId.sucha_zyrardowska],
-        right: [StationId.miedzyborow, StationId.grodzisk_mazowiecki, StationId.grodzisk_mazowiecki_r64],
+        right: [StationId.miedzyborow, StationId.grodzisk_mazowiecki],
     }
 }
 
@@ -392,7 +392,7 @@ export const postConfig: Dictionary<StationConfig> = {
     },
     LZ_LC: {
         id: "LZ_LC",
-        srName:"Łazy Łc",
+        srName: "Łazy Łc",
         platformPosOverride: [19.362862, 50.416436],
         trainPosRange: 0.5,
         graphConfig: {
@@ -403,7 +403,7 @@ export const postConfig: Dictionary<StationConfig> = {
     },
     LZ_LB: {
         id: "LZ_LB",
-        srName:"Łazy",
+        srName: "Łazy",
         trainPosRange: 0.5,
         platformPosOverride: [19.391998, 50.430172],
         graphConfig: {
@@ -412,7 +412,7 @@ export const postConfig: Dictionary<StationConfig> = {
             final: [],
         },
     },
-    LZ_LA : {
+    LZ_LA: {
         id: "LZ_LA",
         srName: "Łazy Ła",
         trainPosRange: 0.5,
@@ -425,7 +425,7 @@ export const postConfig: Dictionary<StationConfig> = {
     },
     OP_PO: {
         id: "OP_PO",
-        srName:"Opoczno Południe",
+        srName: "Opoczno Południe",
         trainPosRange: 0.5,
         platformPosOverride: [20.232192, 51.358965],
         graphConfig: {
@@ -436,42 +436,42 @@ export const postConfig: Dictionary<StationConfig> = {
     },
     MY: {
         id: "MY",
-        srName:"Myszków",
+        srName: "Myszków",
         trainPosRange: 0.5,
         platformPosOverride: [19.327265, 50.564696]
     },
     MY_MR: {
         id: "MY_MR",
-        srName:"Myszków Mrzygłód",
+        srName: "Myszków Mrzygłód",
         trainPosRange: 0.5,
         platformPosOverride: [19.377319, 50.543482]
     },
     ZA_BO_PO: {
         id: "ZA_BO_PO",
-        srName:"Zawiercie Borowe Pole",
+        srName: "Zawiercie Borowe Pole",
         trainPosRange: 0.5,
         platformPosOverride: [19.398674, 50.511076]
     },
     ZA: {
         id: "ZA",
-        srName:"Zawiercie",
+        srName: "Zawiercie",
         trainPosRange: 0.5,
         platformPosOverride: [19.423131, 50.481001],
         graphConfig: {
             pre: ["PS", "GW"],
-            post: ["LZ_LC","DG" ],
+            post: ["LZ_LC", "DG"],
             final: ["B"]
         }
     },
     WI: {
         id: "WI",
-        srName:"Wiesiółka",
+        srName: "Wiesiółka",
         trainPosRange: 0.5,
         platformPosOverride: [19.349172, 50.414688]
     },
     CZ: {
         id: "CZ",
-        srName:"Chruszczobród",
+        srName: "Chruszczobród",
         trainPosRange: 0.5,
         platformPosOverride: [19.329007, 50.400345]
     },
@@ -488,13 +488,13 @@ export const postConfig: Dictionary<StationConfig> = {
     },
     DG_SI: {
         id: "DG_SI",
-        srName:"Dąbrowa Górnicza Sikorka",
+        srName: "Dąbrowa Górnicza Sikorka",
         trainPosRange: 0.5,
         platformPosOverride: [19.299095, 50.388950]
     },
     DG_ZA: {
         id: "DG_ZA",
-        srName:"Dąbrowa Górnicza Ząbkowice",
+        srName: "Dąbrowa Górnicza Ząbkowice",
         trainPosRange: 0.5,
         platformPosOverride: [19.264612, 50.366385]
     },
@@ -512,13 +512,13 @@ export const postConfig: Dictionary<StationConfig> = {
     },
     DG_PO: {
         id: "DG_PO",
-        srName:"Dąbrowa Górnicza Pogoria",
+        srName: "Dąbrowa Górnicza Pogoria",
         trainPosRange: 0.5,
         platformPosOverride: [19.240848, 50.350499]
     },
     DG_GO: {
         id: "DG_GO",
-        srName:"Dąbrowa Górnicza Gołonóg",
+        srName: "Dąbrowa Górnicza Gołonóg",
         trainPosRange: 0.5,
         platformPosOverride: [19.225709, 50.343768]
     },
@@ -552,25 +552,25 @@ export const postConfig: Dictionary<StationConfig> = {
     },
     BZ_KS: {
         id: "BZ_KS",
-        srName:"Będzin Ksawera",
+        srName: "Będzin Ksawera",
         trainPosRange: 0.5,
         platformPosOverride: [19.157925, 50.330515]
     },
     BZ_MI: {
         id: "BZ_MI",
-        srName:"Będzin Miasto",
+        srName: "Będzin Miasto",
         trainPosRange: 0.5,
         platformPosOverride: [19.135523, 50.319178]
     },
     KSP: {
         id: "KSP",
-        srName:"Katowice Szopienice Południowe",
+        srName: "Katowice Szopienice Południowe",
         trainPosRange: 0.5,
         platformPosOverride: [19.092237, 50.258875]
     },
     KO: {
         id: "KO",
-        srName:"Katowice",
+        srName: "Katowice",
         trainPosRange: 0.5,
         platformPosOverride: [19.017109, 50.257589]
     },
@@ -999,10 +999,214 @@ export const postConfig: Dictionary<StationConfig> = {
         srName: "Łódź Widzew",
         trainPosRange: 0.5,
         platformPosOverride: [19.543928, 51.763177]
-    }
+    },
+    AL: {
+        id: "AL",
+        srName: "Adampol",
+        trainPosRange: 0.5,
+        platformPosOverride: [22.650822, 51.241660]
+    },
+    CM: {
+        id: "CM",
+        srName: "Chełm",
+        trainPosRange: 0.5,
+        platformPosOverride: [23.493963, 51.141353]
+    },
+    DB: {
+        id: "DB",
+        srName: "Dęblin",
+        trainPosRange: 0.5,
+        platformPosOverride: [21.835129, 51.577577]
+    },
+    JW: {
+        id: "JW",
+        srName: "Jaszczów",
+        trainPosRange: 0.5,
+        platformPosOverride: [22.910647, 51.202264]
+    },
+    LBG: {
+        id: "LBG",
+        srName: "Lublin Główny",
+        trainPosRange: 0.5,
+        platformPosOverride: [22.569033, 51.231323]
+    },
+    MN: {
+        id: "MN",
+        srName: "Minkowice",
+        trainPosRange: 0.5,
+        platformPosOverride: [22.764279, 51.217303]
+    },
+    MO: {
+        id: "MO",
+        srName: "Motycz",
+        trainPosRange: 0.5,
+        platformPosOverride: [22.424109, 51.221363]
+    },
+    NA: {
+        id: "NA",
+        srName: "Nałęczów",
+        trainPosRange: 0.5,
+        platformPosOverride: [22.213004, 51.318086]
+    },
+    PU: {
+        id: "PU",
+        srName: "Puławy",
+        trainPosRange: 0.5,
+        platformPosOverride: [22.012235, 51.410010]
+    },
+    PUA: {
+        id: "PUA",
+        srName: "Puławy Azoty",
+        trainPosRange: 0.5,
+        platformPosOverride: [21.949452, 51.474639]
+    },
+    RW: {
+        id: "RW",
+        srName: "Rejowiec",
+        trainPosRange: 0.5,
+        platformPosOverride: [23.239066, 51.117566]
+    },
+    SN: {
+        id: "SN",
+        srName: "Świdnik",
+        trainPosRange: 0.5,
+        platformPosOverride: [22.694847, 51.223839]
+    },
+    T: {
+        id: "T",
+        srName: "Trawniki",
+        trainPosRange: 0.5,
+        platformPosOverride: [22.993501, 51.135990]
+    },
+    Z: {
+        id: "Z",
+        srName: "Zawadówka",
+        trainPosRange: 0.5,
+        platformPosOverride: [23.354759, 51.124240]
+    },
+    BA: {
+        id: "BA",
+        srName: "Baby",
+        trainPosRange: 0.5,
+        platformPosOverride: [19.716471, 51.536667]
+    },
+    BE: {
+        id: "BE",
+        srName: "Bełchów",
+        trainPosRange: 0.5,
+        platformPosOverride: [20.033494, 52.026046]
+    },
+    GA: {
+        id: "GA",
+        srName: "Gajewniki",
+        trainPosRange: 0.5,
+        platformPosOverride: [18.983129, 51.612811]
+    },
+    GL: {
+        id: "GL",
+        srName: "Glinnik",
+        trainPosRange: 0.5,
+        platformPosOverride: [19.497122, 51.886951]
+    },
+    GN: {
+        id: "GN",
+        srName: "Głowno",
+        trainPosRange: 0.5,
+        platformPosOverride: [19.702869, 51.961327]
+    },
+    JC: {
+        id: "JC",
+        srName: "Jackowice",
+        trainPosRange: 0.5,
+        platformPosOverride: [19.794805, 52.157144]
+    },
+    LA: {
+        id: "LA",
+        srName: "Łask",
+        trainPosRange: 0.5,
+        platformPosOverride: [19.108786, 51.604103]
+    },
+    LCH: {
+        id: "LCH",
+        srName: "Łódź Chojny",
+        trainPosRange: 0.5,
+        platformPosOverride: [19.484583, 51.726508]
+    },
+    LK: {
+        id: "LK",
+        srName: "Łódź Kaliska",
+        trainPosRange: 0.5,
+        platformPosOverride: [19.429698, 51.757934]
+    },
+    LB: {
+        id: "LB",
+        srName: "Łódź Lublinek",
+        trainPosRange: 0.5,
+        platformPosOverride: [19.359258, 51.720995]
+    },
+    LG: {
+        id: "LG",
+        srName: "Łowicz Główny",
+        trainPosRange: 0.5,
+        platformPosOverride: [19.954795, 52.105326]
+    },
+    LP: {
+        id: "LP",
+        srName: "Łowicz Przedmieście",
+        trainPosRange: 0.5,
+        platformPosOverride: [19.946855, 52.092971]
+    },
+    PA: {
+        id: "PA",
+        srName: "Pabianice",
+        trainPosRange: 0.5,
+        platformPosOverride: [19.324884, 51.660808]
+    },
+    RT: {
+        id: "RT",
+        srName: "Retkinia",
+        trainPosRange: 0.5,
+        platformPosOverride: [19.406660, 51.740345]
+    },
+    RO: {
+        id: "RO",
+        srName: "Rokiciny",
+        trainPosRange: 0.5,
+        platformPosOverride: [19.780540, 51.667281]
+    },
+    SW: {
+        id: "SW",
+        srName: "Stara Wieś",
+        trainPosRange: 0.5,
+        platformPosOverride: [19.426969, 52.227909]
+    },
+    WT: {
+        id: "WT",
+        srName: "Witonia",
+        trainPosRange: 0.5,
+        platformPosOverride: [19.276756, 52.156908]
+    },
+    ZW: {
+        id: "ZW",
+        srName: "Zduńska Wola",
+        trainPosRange: 0.5,
+        platformPosOverride: [18.947045, 51.611382]
+    },
+    ZG: {
+        id: "ZG",
+        srName: "Zgierz",
+        trainPosRange: 0.5,
+        platformPosOverride: [19.425538, 51.849330]
+    },
+    ZGP: {
+        id: "ZGP",
+        srName: "Zgierz Północ",
+        trainPosRange: 0.5,
+        platformPosOverride: [19.384474, 51.869032]
+    },
 }
 
-export const postToInternalIds =  _keyBy(Object.values(postConfig).map((pc) => ({
+export const postToInternalIds = _keyBy(Object.values(postConfig).map((pc) => ({
     id: pc.id,
     srId: encodeURIComponent(pc.srName)
 })), 'srId');

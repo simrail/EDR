@@ -19,12 +19,12 @@ export const ServerSelect: React.FC<Props> = ({ isWebpSupported }) => {
     const { t, i18n } = useTranslation();
 
     React.useEffect(() => {
-        getServers().then(setServers);
+        getServers().then(setServers).catch(() => { });
     }, []);
 
     const language = i18n.language.toUpperCase();
 
-    
+
 
     React.useEffect(() => {
         const categorizeServerList = (serverList: Server[]) => {
@@ -32,23 +32,23 @@ export const ServerSelect: React.FC<Props> = ({ isWebpSupported }) => {
             const orderedServers = _sortBy(serverList, s => {
                 return language.includes(s.ServerCode.slice(0, 2).toUpperCase()) ? -1 : 0
             });
-    
-            const categorized = orderedServers.reduce((result: {[k: string]: Server[]}, server: Server) => {
+
+            const categorized = orderedServers.reduce((result: { [k: string]: Server[] }, server: Server) => {
                 const key = server.ServerCode.substring(0, 2);
                 (result[key] || (result[key] = [])).push(server);
                 return result;
             }, {});
-    
+
             const serversNotInLanguage = Object.fromEntries(
                 Object.entries(categorized)
                     .filter(([key]) => key !== languageTrim)
             );
-    
+
             const serversByLanguage = Object.fromEntries(
                 Object.entries(categorized)
                     .filter(([key]) => key === languageTrim)
             );
-    
+
             setServersByRegion({
                 serversByLanguage: Object.values(serversByLanguage)[0],
                 serversNotInLanguage: Object.values(serversNotInLanguage),
@@ -59,9 +59,6 @@ export const ServerSelect: React.FC<Props> = ({ isWebpSupported }) => {
             categorizeServerList(servers);
         }
     }, [servers, language]);
-
-    
-    console_log("servers: ", serversByRegion);
 
     return <SelectMenuLayout title={t("SELECTMENU_server_selection")} isWebpSupported={isWebpSupported}>
         {
@@ -83,11 +80,9 @@ export const ServerSelect: React.FC<Props> = ({ isWebpSupported }) => {
                             )}
                         </div>
                         <div className="w-full flex flex-wrap justify-center">
-                            {serversByRegion?.serversNotInLanguage && (
-                                serversByRegion.serversNotInLanguage.map((subCategory: Server[], index: number) => (
-                                    <ServerList key={`server-${index}`} servers={subCategory} />
-                                ))
-                            )}
+                            {serversByRegion?.serversNotInLanguage?.map((subCategory: Server[], index: number) => (
+                                <ServerList key={`server-${index}`} servers={subCategory} />
+                            ))}
                         </div>
                     </div>
                 )
@@ -101,16 +96,14 @@ type ServerListProps = {
 
 export const ServerList: React.FC<ServerListProps> = ({ servers }) => {
     return (
-        <>
-            <div className="bg-white p-2 max-w-md rounded-lg shadow-md m-4 text-slate-700 dark:bg-gray-800 dark:text-slate-100 text-center">
-                <p className="mb-1">{servers[0].ServerCode.substring(0, 2).toUpperCase()}</p>
-                <ul className="divide-y divide-gray-200 dark:divide-gray-700">
-                    {servers.map((s: Server) => (
-                        <ServerCard key={s.ServerCode} server={s} itemType={'item-list'} />
-                    ))}
-                </ul>
-            </div>
-        </>
+        <div className="bg-white p-2 max-w-md rounded-lg shadow-md m-4 text-slate-700 dark:bg-gray-800 dark:text-slate-100 text-center">
+            <p className="mb-1">{servers[0].ServerCode.substring(0, 2).toUpperCase()}</p>
+            <ul className="divide-y divide-gray-200 dark:divide-gray-700">
+                {servers.map((s: Server) => (
+                    <ServerCard key={s.ServerCode} server={s} itemType={'item-list'} />
+                ))}
+            </ul>
+        </div>
     )
 }
 

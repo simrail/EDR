@@ -9,7 +9,7 @@ import EU07_153 from "../images/trains/jpg/EU07-153.jpg";
 import EU07_193 from "../images/trains/jpg/EU07-193.jpg";
 import EU07_241 from "../images/trains/jpg/EU07-241.jpg";
 import EP07_135 from "../images/trains/jpg/EP07-135.jpg";
-import EP07_174 from "../images/trains/jpg/EP07-174.jpg"; 
+import EP07_174 from "../images/trains/jpg/EP07-174.jpg";
 import EP08_001 from "../images/trains/jpg/EP08-001.jpg";
 import EP08_008 from "../images/trains/jpg/EP08-008.jpg";
 import EP08_013 from "../images/trains/jpg/EP08-013.jpg";
@@ -102,7 +102,7 @@ import EN71_005_WEBP from "../images/trains/webp/EN71-005.webp";
 import EN71_011_WEBP from "../images/trains/webp/EN71-011.webp";
 import EN71_015_WEBP from "../images/trains/webp/EN71-015.webp";
 
-export const configByLoco: {[k: string]: {icon: string, iconWebp: string}} = {
+export const configByLoco: { [k: string]: { icon: string, iconWebp: string } } = {
     "Pendolino/ED250-018 Variant": {
         icon: ED250_018,
         iconWebp: ED250_018_WEBP
@@ -329,7 +329,7 @@ export const configByLoco: {[k: string]: {icon: string, iconWebp: string}} = {
     }
 }
 // Service types: https://en.plk-sa.pl/files/public/user_upload/pdf/Reg_przydzielania_tras/Regulamin_sieci_2021_2022/25.02.2022/zal_6.3_Reg21_22_v22_ANG_KOLOR.PDF
-export const configByType: {[k: string ]: {color: string, graphColor: string}} = {
+export const configByType: { [k: string]: { color: string, graphColor: string } } = {
     "ECE": {
         graphColor: "LawnGreen",
         color: "success"

@@ -15,14 +15,14 @@ export const nowUTC = (serverTime: number | undefined) => {
         now = new Date(serverTime);
     }
 
-    return toZonedTime(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(), now.getUTCDate(),
-            now.getUTCHours(), now.getUTCMinutes(), now.getUTCSeconds(), now.getUTCMilliseconds()), "GMT");
+    return toZonedTime(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(),
+        now.getUTCHours(), now.getUTCMinutes(), now.getUTCSeconds(), now.getUTCMilliseconds()), "GMT");
 }
 
 // We don't care about the date, only time
 export const formatTime = (date: Date, language: string, options?: Intl.DateTimeFormatOptions) => {
     if (!(date instanceof Date)) {
-		return '-';
-	}
-	return date.toLocaleTimeString(language, options);
+        return '-';
+    }
+    return date.toLocaleTimeString(language, options);
 }

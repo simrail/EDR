@@ -21,13 +21,14 @@ export const getPreviousAndNextServer = ({ servers, currentServer, text, isTrain
 
     const nextIndex = currentIndex === lastIndex ? 0 : currentIndex + 1;
     const previousIndex = currentIndex === 0 ? lastIndex : currentIndex - 1;
-    
+
     const { [nextIndex]: nextItem, [previousIndex]: previousItem } = servers;
 
     return {
         navPreviousItem: previousItem?.ServerCode && (
             <Link to={`/${previousItem.ServerCode}${isTrainList ? '/trains' : ''}`} className="underline underline-offset-2 hover:no-underline text-slate-500 dark:text-slate-300 flex items-center">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
+                    <title>Previous</title>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
                 </svg>
                 <span className="hidden sm:block">{text?.previousLabel}</span>
@@ -41,6 +42,7 @@ export const getPreviousAndNextServer = ({ servers, currentServer, text, isTrain
                 <span className="ml-2 mr-1 child:w-6 child:h-auto" dangerouslySetInnerHTML={{ __html: countriesFlags[nextItem.ServerCode.slice(0, 2).toUpperCase()]?.toString() }} />
                 <span className="font-bold">{nextItem.ServerCode?.toUpperCase()}</span>
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
+                    <title>Next</title>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                 </svg>
             </Link>

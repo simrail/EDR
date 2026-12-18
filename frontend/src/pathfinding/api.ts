@@ -1,8 +1,7 @@
-import {pathFind_stackMap} from "./data";
-import _uniq from "lodash/uniq";
+import { pathFind_stackMap } from "./data";
 import _minBy from "lodash/minBy";
-import {console_log} from "../utils/Logger";
-import {postConfig} from "../config/stations";
+import { console_log } from "../utils/Logger";
+import { postConfig } from "../config/stations";
 import { ExtendedStationConfig } from "../EDR/functions/trainDetails";
 
 
@@ -32,7 +31,7 @@ export const treeTraversal = (
     finish: string,
     acc: (ExtendedStationConfig | undefined)[],
     via?: string
-):PathFindingLineTrace  => {
+): PathFindingLineTrace => {
     if (!subTree) return undefined;
     const allAccids = acc.map((n) => n?.id);
     // This avoids circular recursion but is O(n) :'(
@@ -46,8 +45,8 @@ export const treeTraversal = (
     // TODO: pathfinding lacks weight, wich is alright for now. (Rather good enough)
     // TODO: But it needs to take distance in count instead of number of stations
     // Else pendolino would take interesting routes lmao
-    const foundViaPath = [leftPath, rightPath, branchPathA, branchPathB].filter((p) => p?.find((e) => via && e?.id === via));
-    return foundViaPath?.[0] ?? _minBy([leftPath, rightPath, branchPathA, branchPathB], (p) => p?.length);
+    const foundViaPath = [leftPath, rightPath, branchPathA, branchPathB].find((p) => p?.find((e) => via && e?.id === via));
+    return foundViaPath ?? _minBy([leftPath, rightPath, branchPathA, branchPathB], (p) => p?.length);
 }
 
 export const findPath = (start: ExtendedStationConfig, finish: string): PathFindingLineTrace => {
@@ -58,7 +57,7 @@ export const dbgTree = (start: string, finish: string, playerPost?: string) => {
     console.log("From " + start + " To : " + finish);
     const [pathFound] = PathFinding_FindPathAndHaversineSum(start, finish, playerPost);
     console.log(pathFound?.map?.((n?: ExtendedStationConfig) => n?.id).join(" -> "));
-    console.assert(pathFound !== undefined && pathFound.filter((p) => p === undefined).length === 0);
+    console.assert(pathFound?.filter((p) => p === undefined).length === 0);
 }
 
 
@@ -66,10 +65,10 @@ export const PathFinding_FindPathAndHaversineSum = (start: string, finish: strin
     const pathA = findPath(pathFind_stackMap[start], playerPost ?? finish);
     const pathB = playerPost ? findPath(pathFind_stackMap[playerPost], finish) : [];
     if (!pathA || !pathB) {
-        console.error("Pathfinding error ! ", {start, finish});
+        console.error("Pathfinding error ! ", { start, finish });
         return [undefined];
     }
-    const lineTrace = _uniq([...pathA, ...pathB])
+    const lineTrace = [...new Set([...pathA, ...pathB])];
 
     return [lineTrace];
 }
@@ -79,7 +78,7 @@ if (RUN_DATA_HEALTHCHECKS) {
     console.log("[Pathfinding] Healthchecks starting");
     console.log("Stack map : ", pathFind_stackMap);
 
-        //dbgTree(pathFind_stackMap.KO, "WP");
+    //dbgTree(pathFind_stackMap.KO, "WP");
     // dbgTree(pathFind_stackMap.KO, "SG_PO");
     // dbgTree(pathFind_stackMap.SG_PO, "KO");
     // dbgTree(pathFind_stackMap.SG_DK, "KO");
@@ -106,6 +105,6 @@ if (RUN_DATA_HEALTHCHECKS) {
     dbgTree("TN", "STZ");
     dbgTree("STZ", "TN");
     dbgTree("TN", "STZ");
-    dbgTree("KZ","SG_PO")
+    dbgTree("KZ", "SG_PO")
     console_log("[Pathfinding] Healthchecks finished");
 }

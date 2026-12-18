@@ -1,4 +1,4 @@
-import {Server, Station, Train} from "@simrail/types";
+import { Server, Station, Train } from "@simrail/types";
 import { subHours } from "date-fns";
 import { ISteamUser } from "../config/ISteamUser";
 import { TrainTimeTableRow } from "../Sirius";

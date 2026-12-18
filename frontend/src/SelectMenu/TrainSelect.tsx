@@ -1,8 +1,8 @@
 import React from "react";
 import { getPlayer, getServers, getTrains } from "../api/api";
-import { useParams} from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { SelectMenuLayout } from "./Layout";
-import { Spinner} from "flowbite-react";
+import { Spinner } from "flowbite-react";
 import { TrainCard } from "./TrainCard";
 import { SubNavigationProps } from "../EDR/components/SubNavigation";
 import { getPreviousAndNextServer } from "../EDR/functions/subNavigation";
@@ -17,15 +17,15 @@ export const TrainSelect = () => {
     const [searchTrainInput, setSearchTrainInput] = React.useState('');
     const [servers, setServers] = React.useState<Server[] | undefined>();
     const [trains, setTrains] = React.useState<Train[] | undefined>();
-    const [subNavigationItems, setSubnavigationItems] = React.useState<SubNavigationProps>();
+    const [subNavigationItems, setSubNavigationItems] = React.useState<SubNavigationProps>();
     const [players, setPlayers] = React.useState<ISteamUser[] | undefined>();
     const { serverCode } = useParams();
     const { t } = useTranslation();
 
     React.useEffect(() => {
         if (!serverCode) return;
-        getServers().then(setServers);
-        getTrains(serverCode).then(data => setTrains(data.sort((train1, train2) => parseInt(train1.TrainNoLocal) - parseInt(train2.TrainNoLocal))));
+        getServers().then(setServers).catch(() => { });
+        getTrains(serverCode).then(data => setTrains(data.toSorted((train1, train2) => Number.parseInt(train1.TrainNoLocal) - Number.parseInt(train2.TrainNoLocal)))).catch(() => { });
     }, [serverCode]);
 
     React.useEffect(() => {
@@ -40,11 +40,11 @@ export const TrainSelect = () => {
         if (!trains) return;
         const allPlayerIds = trains.map((t) => t.TrainData.ControlledBySteamID).filter((trainNumber): trainNumber is Exclude<typeof trainNumber, null> => trainNumber !== null);
         if (allPlayerIds.length === 0) return;
-        Promise.all(allPlayerIds.map(getPlayer)).then(setPlayers);
+        Promise.all(allPlayerIds.map(getPlayer)).then(setPlayers).catch(() => { });
     }, [trains])
 
     React.useEffect(() => {
-        setSubnavigationItems(getPreviousAndNextServer({ 
+        setSubNavigationItems(getPreviousAndNextServer({
             servers,
             currentServer: serverCode,
             text: {
@@ -57,7 +57,7 @@ export const TrainSelect = () => {
     }, [servers, serverCode, t]);
 
     return (
-        <SelectMenuLayout 
+        <SelectMenuLayout
             title={"TrainSelect"}
             isWebpSupported={false}
             navNextItem={subNavigationItems?.navNextItem}
@@ -80,7 +80,7 @@ export const TrainSelect = () => {
                             </div>
                             {trainFilter && Object.keys(trainFilter).map((t) => (
                                 <div key={t} className="flex flex-wrap justify-center pt-4">
-                                    <div style={{position: "sticky", top: 0}} className="w-full py-2 bg-gray-200 shadow-md dark:bg-slate-600 items-center">
+                                    <div style={{ position: "sticky", top: 0 }} className="w-full py-2 bg-gray-200 shadow-md dark:bg-slate-600 items-center">
                                         <div className="flex place-content-center px-4 max-w-screen">
                                             {t}
                                         </div>

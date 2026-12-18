@@ -1,8 +1,8 @@
 import React from "react";
-import {nowUTC} from "../../../utils/date";
-import {getTimetable} from "../../../api/api";
+import { nowUTC } from "../../../utils/date";
+import { getTimetable } from "../../../api/api";
 import _keyBy from "lodash/keyBy";
-import {postConfig, postToInternalIds} from "../../../config/stations";
+import { postConfig, postToInternalIds } from "../../../config/stations";
 import {
     LineChart,
     Line,
@@ -14,14 +14,14 @@ import {
     ResponsiveContainer,
     ReferenceLine
 } from 'recharts';
-import {configByType} from "../../../config/trains";
-import {format} from "date-fns";
-import {getDateWithHourAndMinutes} from "../../functions/timeUtils";
-import {PathFinding_FindPathAndHaversineSum, PathFindingLineTrace} from "../../../pathfinding/api";
+import { configByType } from "../../../config/trains";
+import { format } from "date-fns";
+import { getDateWithHourAndMinutes } from "../../functions/timeUtils";
+import { PathFinding_FindPathAndHaversineSum, PathFindingLineTrace } from "../../../pathfinding/api";
 import _sortBy from "lodash/sortBy";
-import {LayoutType} from "recharts/types/util/types";
-import {Button} from "flowbite-react";
-import {useTranslation} from "react-i18next";
+import { CartesianLayout } from "recharts/types/util/types";
+import { Button } from "flowbite-react";
+import { useTranslation } from "react-i18next";
 import { Dictionary } from "lodash";
 import { TimeTableRow } from "../../../customTypes/TimeTableRow";
 
@@ -41,7 +41,7 @@ const makeDate = (dateAry: string[], serverTime: number | undefined) => {
     const minutes = Number.parseInt(dateAry[1]);
     const isDepartureNextDay = dateNow.getHours() >= 20 && Number.parseInt(dateAry[0]) < 12;  // TODO: less but still clunky
     const isDeparturePreviousDay = Number.parseInt(dateAry[0]) >= 20 && dateNow.getHours() < 12; // TODO: less but still Clunky
-    const date =  getDateWithHourAndMinutes(dateNow, hours, minutes, isDepartureNextDay, isDeparturePreviousDay);
+    const date = getDateWithHourAndMinutes(dateNow, hours, minutes, isDepartureNextDay, isDeparturePreviousDay);
     return date.getTime();
 }
 
@@ -52,14 +52,14 @@ const getStationTimetable = (postId: string, serverCode: string) => {
 }
 
 const CustomTooltip: React.FC<any> = ({ active, payload, label }) => {
-    if (active && payload && payload.length) {
+    if (active && payload?.length) {
         return (
             <div className="custom-tooltip p-2 flex flex-col bg-white">
                 <span>{label}</span>
                 {_sortBy(payload, 'value').map((p) => {
                     return (
                         <div className="flex justify-between w-full" key={p.dataKey}>
-                            <span style={{color: p.stroke}}>{p.dataKey}&nbsp;&nbsp;</span><span>{format(new Date(p.value), "HH:mm")}</span>
+                            <span style={{ color: p.stroke }}>{p.dataKey}&nbsp;&nbsp;</span><span>{format(new Date(p.value), "HH:mm")}</span>
                         </div>
                     )
                 })}
@@ -73,7 +73,7 @@ const CustomTooltip: React.FC<any> = ({ active, payload, label }) => {
 const CustomizedAxisTick = (data: any, displayMode: string, color: string) => (props: any) => {
     const { x, y } = props;
 
-    if (!props.value || props.index % 3 !== 0 || props.index === (displayMode === "vertical" ? data.length -1 : 0)) return <></>;
+    if (!props.value || props.index % 3 !== 0 || props.index === (displayMode === "vertical" ? data.length - 1 : 0)) return <></>;
     const maybeTrainNumber = Object.entries(data[props.index]).find((v) => v[1] === props.value);
 
     return (
@@ -96,15 +96,15 @@ const CustomizedAxisTick = (data: any, displayMode: string, color: string) => (p
 
 
 // TODO: This code is WET and have been written in an envening. Neeeeds refactoring of course ! (so it can be DRY :D)
-const GraphContent: React.FC<GraphProps> = ({timetable, post, serverTime, serverCode}) => {
-    const [displayMode, setDisplayMode] = React.useState<LayoutType>("vertical");
+const GraphContent: React.FC<GraphProps> = ({ timetable, post, serverTime, serverCode }) => {
+    const [displayMode, setDisplayMode] = React.useState<CartesianLayout>("vertical");
     const [zoom, setZoom] = React.useState<number>(1);
     const [dtNow, setDtNow] = React.useState(nowUTC(serverTime));
     const currentHourSort = Number.parseInt(format(dtNow, "HHmm"));
-    const [neighboursTimetables, setNeighboursTimetables] = React.useState<Dictionary<Dictionary<TimeTableRow>>>();
-    const [allPathsOfPosts, setAllPathsOfPosts] = React.useState<{[postId: string]: {prev?: PathFindingLineTrace, next?: PathFindingLineTrace}}>();
+    const [neighborsTimetables, setNeighborsTimetables] = React.useState<Dictionary<Dictionary<TimeTableRow>>>();
+    const [allPathsOfPosts, setAllPathsOfPosts] = React.useState<{ [postId: string]: { prev: PathFindingLineTrace, next: PathFindingLineTrace } }>();
     const [data, setData] = React.useState<any[]>();
-    const {t} = useTranslation();
+    const { t } = useTranslation();
     const onlyAnHourAround = React.useMemo(
         () => _keyBy(timetable.filter((ttRow) =>
             Math.abs(Number.parseInt(format(ttRow.scheduledArrivalObject, "HHmm")) - currentHourSort) <= 130 / zoom), "trainNoLocal"),
@@ -121,8 +121,8 @@ const GraphContent: React.FC<GraphProps> = ({timetable, post, serverTime, server
     React.useEffect(() => {
         const gottenPostConfig = postConfig[post];
         if (!post || !gottenPostConfig.graphConfig?.pre || !gottenPostConfig.graphConfig?.post || !serverCode) return;
-        const onScreenPosts = [...gottenPostConfig.graphConfig?.pre, ...gottenPostConfig.graphConfig.post];
-        const toCalculatePathPosts = [...gottenPostConfig.graphConfig?.pre, post, ...gottenPostConfig.graphConfig.post, ...gottenPostConfig.graphConfig.final];
+        const onScreenPosts = [...(gottenPostConfig.graphConfig?.pre ?? []), ...gottenPostConfig.graphConfig.post];
+        const toCalculatePathPosts = [...(gottenPostConfig.graphConfig?.pre ?? []), post, ...gottenPostConfig.graphConfig.post, ...gottenPostConfig.graphConfig.final];
         // Get all pathfinding possible paths between two stations (with intermediate stations not dispatched by players)
         const allPaths = toCalculatePathPosts.reduce((acc, val, index) => {
             const maybeLineTraceAndDistancePrevious = index > 0
@@ -152,18 +152,19 @@ const GraphContent: React.FC<GraphProps> = ({timetable, post, serverTime, server
                     return;
                 }
             })
-            .then(setNeighboursTimetables)
+            .then(setNeighborsTimetables)
+            .catch(() => { });
     }, [post, serverCode]);
 
     React.useEffect(() => {
-        if (!neighboursTimetables || !onlyAnHourAround || !allPathsOfPosts) return;
+        if (!neighborsTimetables || !onlyAnHourAround || !allPathsOfPosts) return;
         const gottenPostConfig = postConfig[post];
         if (!gottenPostConfig.graphConfig?.pre || !gottenPostConfig.graphConfig?.post) return;
 
         const postsToScan = [...gottenPostConfig.graphConfig!.pre, post, ...gottenPostConfig.graphConfig!.post];
         const data = postsToScan.flatMap((postId) => {
             const allTrainDepartures = Object.fromEntries(Object.values(onlyAnHourAround).map((t): [] | [string, number] => {
-                const targetTrain = postId === post ? t : neighboursTimetables[postId]?.[t.trainNoLocal];
+                const targetTrain = postId === post ? t : neighborsTimetables[postId]?.[t.trainNoLocal];
                 if (!targetTrain) return [];
                 const nextPost = targetTrain.toPost ? postToInternalIds[encodeURIComponent(targetTrain.toPost)]?.id : false;
                 if (!nextPost) return [];
@@ -172,7 +173,7 @@ const GraphContent: React.FC<GraphProps> = ({timetable, post, serverTime, server
                 return [targetTrain.trainNoLocal, makeDate(targetValue.split(":"), serverTime)]
             }))
             const allTrainArrivals = Object.fromEntries(Object.values(onlyAnHourAround).map((t) => {
-                const targetTrain = postId === post ? t : neighboursTimetables[postId]?.[t.trainNoLocal];
+                const targetTrain = postId === post ? t : neighborsTimetables[postId]?.[t.trainNoLocal];
                 if (!targetTrain) return [];
                 const nextPost = targetTrain.toPost ? postToInternalIds[encodeURIComponent(targetTrain.toPost)]?.id : false;
                 if (!targetTrain || !nextPost) return [];
@@ -190,56 +191,56 @@ const GraphContent: React.FC<GraphProps> = ({timetable, post, serverTime, server
         });
 
         setData(data);
-    }, [neighboursTimetables, onlyAnHourAround, currentHourSort, post, allPathsOfPosts, serverTime])
+    }, [neighborsTimetables, onlyAnHourAround, currentHourSort, post, allPathsOfPosts, serverTime])
 
     const TimeComponent = displayMode === "vertical" ? XAxis : YAxis;
     const PostComponent = displayMode === "vertical" ? YAxis : XAxis;
 
     return (
-            <>
-                <div className="text-center inline-flex items-center justify-center w-full">
-                    {t("EDR_GRAPH_warning")}
-                    <Button className="ml-4" size={'xs'} onClick={() => setDisplayMode(displayMode === "vertical" ? "horizontal" : "vertical")}>
-                        {t("EDR_GRAPH_switch_axis")}
-                    </Button>
-                    <div className="inline-flex ml-8 items-center">
-                        <span>Zoom:</span>
-                        <Button size="xs" className="ml-1" onClick={() => setZoom(1)}>1x</Button>
-                        <Button size="xs" className="ml-1" onClick={() => setZoom(2)}>2x</Button>
-                        <Button size="xs" className="ml-1"  onClick={() => setZoom(3)}>3x</Button>
-                    </div>
+        <>
+            <div className="text-center inline-flex items-center justify-center w-full">
+                {t("EDR_GRAPH_warning")}
+                <Button className="ml-4" size={'xs'} onClick={() => setDisplayMode(displayMode === "vertical" ? "horizontal" : "vertical")}>
+                    {t("EDR_GRAPH_switch_axis")}
+                </Button>
+                <div className="inline-flex ml-8 items-center">
+                    <span>Zoom:</span>
+                    <Button size="xs" className="ml-1" onClick={() => setZoom(1)}>1x</Button>
+                    <Button size="xs" className="ml-1" onClick={() => setZoom(2)}>2x</Button>
+                    <Button size="xs" className="ml-1" onClick={() => setZoom(3)}>3x</Button>
                 </div>
-                <ResponsiveContainer width="100%" height="100%">
-                    <LineChart
-                        layout={displayMode}
-                        width={500}
-                        height={300}
-                        data={data}
-                        margin={{
-                            top: 20,
-                            right: 30,
-                            left: 20,
-                            bottom: 5,
-                        }}
-                    >
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <TimeComponent data-key="time" type="number" scale="time" domain={["dataMin", "dataMax"]} tickCount={20} interval={0} tickFormatter={dateFormatter} reversed={displayMode === "horizontal"}/>
-                        <ReferenceLine {...displayMode === "vertical" ? {x: dtNow.getTime()} : {y: dtNow.getTime()}}  stroke="black" strokeWidth={2} strokeOpacity={0.5} type={"dotted"}  />
-                        <PostComponent dataKey="name" type="category" allowDuplicatedCategory={false} />
-                        <Tooltip content={<CustomTooltip />} />
-                        <Legend />
-                        {Object.values(onlyAnHourAround).map((t) => {
-                            const color = configByType[t.trainType]?.graphColor ?? "purple"
-                                return <Line key={t.trainNoLocal} dataKey={t.trainNoLocal}
-                                      label={CustomizedAxisTick(data, displayMode, color)}
-                                      fillOpacity={0.8}
-                                      stroke={color}>
-                                </Line>
-                            }
-                        )}
-                    </LineChart>
-                </ResponsiveContainer>
-            </>
+            </div>
+            <ResponsiveContainer width="100%" height="100%">
+                <LineChart
+                    layout={displayMode}
+                    width={500}
+                    height={300}
+                    data={data}
+                    margin={{
+                        top: 20,
+                        right: 30,
+                        left: 20,
+                        bottom: 5,
+                    }}
+                >
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <TimeComponent data-key="time" type="number" scale="time" domain={["dataMin", "dataMax"]} tickCount={20} interval={0} tickFormatter={dateFormatter} reversed={displayMode === "horizontal"} />
+                    <ReferenceLine {...displayMode === "vertical" ? { x: dtNow.getTime() } : { y: dtNow.getTime() }} stroke="black" strokeWidth={2} strokeOpacity={0.5} type={"dotted"} />
+                    <PostComponent dataKey="name" type="category" allowDuplicatedCategory={false} />
+                    <Tooltip content={<CustomTooltip />} />
+                    <Legend />
+                    {Object.values(onlyAnHourAround).map((t) => {
+                        const color = configByType[t.trainType]?.graphColor ?? "purple"
+                        return <Line key={t.trainNoLocal} dataKey={t.trainNoLocal}
+                            label={CustomizedAxisTick(data, displayMode, color)}
+                            fillOpacity={0.8}
+                            stroke={color}>
+                        </Line>
+                    }
+                    )}
+                </LineChart>
+            </ResponsiveContainer>
+        </>
     );
 }
 

@@ -17,7 +17,7 @@ export const TrainCard: React.FC<Props> = ({ train, player }) => {
     return (
         <Card className="max-w-[170px] max-h-[175px] flex items-center m-1 p-1 cursor-pointer transition duration-150 ease-out hover:scale-105 active:scale-95 hover:bg-gray-200 dark:hover:bg-gray-700" onClick={() => {
             if (!train.TrainNoLocal || !serverCode) return;
-            navigate(`/${serverCode}/train/${train.TrainNoLocal}`);
+            void navigate(`/${serverCode}/train/${train.TrainNoLocal}`);
         }}>
             <div className="flex justify-center bg-white dark:bg-gray-800">
                 {
@@ -26,7 +26,7 @@ export const TrainCard: React.FC<Props> = ({ train, player }) => {
                         : <>-</>
                 }
             </div>
-            {trainConfig?.icon ? <div className="flex items-center self-center"><img src={trainConfig.icon} width={120} alt="train icon"/></div> : null }
+            {trainConfig?.icon ? <div className="flex items-center self-center"><img src={trainConfig.icon} width={120} alt="train icon" /></div> : null}
             <div className="text-center">
                 <span className="font-bold">{train.TrainNoLocal}</span>
                 <br></br>
