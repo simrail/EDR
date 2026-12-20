@@ -16,8 +16,16 @@ function App() {
     const [SoundNotification, playSoundNotification] = useSoundNotification();
     let [isWebpSupported, setIsWebpSupported] = React.useState(false);
     const { t } = useTranslation();
+
     React.useEffect(() => {
         void SupportsWebp().then(result => setIsWebpSupported(result));
+        const storedDarkMode = localStorage.getItem("flowbite-theme-mode");
+        let darkMode = storedDarkMode || (window.matchMedia?.("(prefers-color-scheme: dark)")?.matches ? "dark" : "light");
+        if (!storedDarkMode) {
+            localStorage.setItem("flowbite-theme-mode", darkMode);
+        }
+        const html = document.getElementsByTagName("html")[0];
+        html.setAttribute("class", darkMode);
     }, [isWebpSupported]);
 
     return <SnackbarProvider autoHideDuration={3000} maxSnack={3}>
