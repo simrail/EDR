@@ -92,7 +92,7 @@ export const EDRTable: React.FC<Props> = ({
             "child:overflow-y-scroll ",
             streamMode ? "child:h-[calc(100vh-102px)]" : "child:h-[calc(100vh-166px)]"
         )}>
-            <Table striped={true}>
+            <Table striped>
                 <TableBody>
                     {timetable.length > 0
                         ? timetable

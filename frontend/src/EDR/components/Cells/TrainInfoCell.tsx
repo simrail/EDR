@@ -1,8 +1,7 @@
 import React from "react";
-import { Badge, Button } from "flowbite-react";
+import { Badge, Button, TableCell } from "flowbite-react";
 import { useSnackbar } from "notistack";
 import World from "../../../sounds/world.svg";
-import { tableCellCommonClassnames } from "../TrainRow";
 import { useTranslation } from "react-i18next";
 import { DetailedTrain } from "../../functions/trainDetails";
 import { configByLoco } from "../../../config/trains";
@@ -15,6 +14,7 @@ import { ISteamUser } from "../../../config/ISteamUser";
 import { postConfig, StationConfig } from "../../../config/stations";
 import { edrImagesMap, edrWebpImagesMap } from "../../../config";
 import { TimeTableRow } from "../../../customTypes/TimeTableRow";
+import { tableCellCommonClassnames } from "../TrainRow";
 
 type Props = {
     ttRow: TimeTableRow;
@@ -52,7 +52,7 @@ export const TrainInfoCell: React.FC<Props> = ({
     }
 
     return (
-        <td className={tableCellCommonClassnames(streamMode)} ref={firstColRef} width="550">
+        <TableCell className={tableCellCommonClassnames(streamMode)} ref={firstColRef} width="550">
             <div className="flex items-center justify-between">
                 <div className="flex items-center">
                     <Badge color={trainBadgeColor} size={streamMode ? "xs" : "sm"}>
@@ -144,6 +144,6 @@ export const TrainInfoCell: React.FC<Props> = ({
                         : ''
                 }
             </div>
-        </td>
+        </TableCell>
     )
 }
