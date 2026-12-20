@@ -88,10 +88,7 @@ export const EDRTable: React.FC<Props> = ({
             filterConfig={filterConfig}
             setFilterConfig={setFilterConfig}
         />
-        <div className={classNames(
-            "child:overflow-y-scroll ",
-            streamMode ? "child:h-[calc(100vh-102px)]" : "child:h-[calc(100vh-166px)]"
-        )}>
+        <div>
             <Table striped>
                 <TableBody>
                     {timetable.length > 0

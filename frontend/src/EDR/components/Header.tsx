@@ -71,7 +71,7 @@ export const Header: React.FC<Props> = ({
     const displayMode = getDisplayMode(filterConfig);
 
     return (
-        <div style={{ overflow: 'auto', position: "sticky", top: 0, zIndex: 99999 }} className="w-full bg-white shadow-md dark:bg-slate-800">
+        <div style={{ zIndex: 99999 }} className="sticky top-0 w-full bg-white shadow-md dark:bg-slate-800">
             <div className="flex items-center justify-between px-4  max-w-screen">
                 <div className="flex flex-col">
                     <span>{postCfg.srName}</span>
@@ -85,27 +85,27 @@ export const Header: React.FC<Props> = ({
                 </div>
                 <DateTimeDisplay serverTzOffset={serverTzOffset} serverCode={serverCode} serverTime={serverTime} />
                 <div className="flex items-center">
-                    <Button size="xs" className="mr-2" onClick={() => setStreamMode(!streamMode)}>{t("EDR_UI_stream_mode")}</Button>
+                    <Button size="xs" className="mr-2" onClick={() => setStreamMode(!streamMode)} color="cyan">{t("EDR_UI_stream_mode")}</Button>
                     {t('EDR_UI_dark_light_mode_switch') ?? ''}&nbsp;:&nbsp;
                     <DarkThemeToggle />
                 </div>
             </div>
             <div className="flex items-center justify-between w-full px-4 mt-2">
                 <TextInput sizing={streamMode ? "sm" : "md"} id="trainNumberFilter" className="mb-2 min-w-[100px] grow" onChange={(e: any) => setFilter(e.target.value)} placeholder={t('EDR_UI_train_number') ?? ''} />
-                <div className="flex ml-4 mb-2">
-                    <Button size={streamMode ? "xs" : "md"} className="shrink-0" color={displayMode !== "default" ? "default" : undefined}
+                <div className="flex ml-4 mb-2 gap-2">
+                    <Button size={streamMode ? "xs" : "md"} className="shrink-0" color={displayMode === "default" ? "cyan" : "light"}
                         onClick={() => { setFilterConfig(presetFilterConfig.default); scrollToNearestTrain(timetableLength); }}>
                         {t('EDR_UI_filter_train_all') ?? ''}
                     </Button>
-                    <Button size={streamMode ? "xs" : "md"} className="shrink-0" color={displayMode !== "near" ? "default" : undefined}
+                    <Button size={streamMode ? "xs" : "md"} className="shrink-0" color={displayMode === "near" ? "cyan" : "light"}
                         onClick={() => setFilterConfig(presetFilterConfig.near)}>
                         {t('EDR_UI_filter_train_online') ?? ''}
                     </Button>
-                    <Button size={streamMode ? "xs" : "md"} className="shrink-0" color={displayMode !== "approaching" ? "default" : undefined}
+                    <Button size={streamMode ? "xs" : "md"} className="shrink-0" color={displayMode === "approaching" ? "cyan" : "light"}
                         onClick={() => setFilterConfig(presetFilterConfig.approaching)}>
                         {t('EDR_UI_filter_train_approaching') ?? ''}
                     </Button>
-                    <Button size={streamMode ? "xs" : "md"} className="shrink-0" color={displayMode !== "custom" ? "default" : undefined}
+                    <Button size={streamMode ? "xs" : "md"} className="shrink-0" color={displayMode === "custom" ? "cyan" : "light"}
                         onClick={() => setConfigModalOpen(true)}>
                         {t('EDR_UI_filter_custom') ?? ''}
                     </Button>

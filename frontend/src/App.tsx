@@ -30,7 +30,7 @@ function App() {
 
     return <SnackbarProvider autoHideDuration={3000} maxSnack={3}>
         <SoundNotification />
-        <div className="min-h-screen dark:bg-slate-800 text-black dark:text-white">
+        <div className="dark:bg-slate-800 text-black dark:text-white">
             <BrowserRouter>
                 <Suspense fallback={<div className="flex items-center justify-around w-full"><div><Spinner /> {t("APP_loading")}</div></div>}>
                     <Routes>

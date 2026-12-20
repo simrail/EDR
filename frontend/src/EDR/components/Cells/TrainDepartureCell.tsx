@@ -35,8 +35,8 @@ export const TrainDepartureCell: React.FC<Props> = ({ trainMustDepart, playSound
                             <Badge className="animate-pulse duration-1000" color="warning">{t('EDR_TRAINROW_train_departing')}</Badge>
                             :
                             <Tooltip placement="top" overlay={<span>{t("EDR_TRAINROW_notify")}</span>}>
-                                <Button outline color="light" className="dark:bg-slate-200" pill size="xs">
-                                    <img height={16} width={16} src={notificationEnabled ? edrImagesMap.CHECK : edrImagesMap.BELL} alt={t("EDR_TRAINROW_notify") ?? 'notify'} onClick={() => setNotificationEnabled(!notificationEnabled)} />
+                                <Button color="light" pill size="xs" onClick={() => setNotificationEnabled(!notificationEnabled)}>
+                                    <img height={16} width={16} src={notificationEnabled ? edrImagesMap.CHECK : edrImagesMap.BELL} alt={t("EDR_TRAINROW_notify") ?? 'notify'} />
                                 </Button>
                             </Tooltip>
                         )
