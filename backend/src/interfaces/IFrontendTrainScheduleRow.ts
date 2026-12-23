@@ -1,5 +1,5 @@
-import { ISpeedLimit } from "./ISpeedLimit";
-import { IEdrTrainTimeTable } from "./IEdrTrainTimeTable";
+import { IEdrTrainTimeTable } from "./IEdrTrainTimeTable.js";
+import { ISpeedLimit } from "./ISpeedLimit.js";
 
 export interface IFrontendTrainScheduleRow extends IEdrTrainTimeTable {
     actualArrivalObject: Date,

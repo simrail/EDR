@@ -1,4 +1,4 @@
-import { IEdrServerTrain } from "./IEdrServerTrain";
+import { IEdrServerTrain } from "./IEdrServerTrain.js";
 
 export interface IFrontendStationTrainRow extends Omit<IEdrServerTrain, 'timetable'> {
     trainType: string,
