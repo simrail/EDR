@@ -10,10 +10,11 @@
 ### Fixes
 
 - Fixed dark mode toggle
+- Fixed missing direction arrows in dispatch post view
 
 ### Other
 
-- Codebase maintenance
+- Codebase maintenance, dependency upgrades
 - Thank you @NishizakiHayato for providing images for dispatch posts & trains as well as direction display configuration for dispatch posts
 
 ## *2.7 - 2025-05-18*
