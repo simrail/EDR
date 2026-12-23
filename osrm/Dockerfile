@@ -1,7 +1,7 @@
-FROM ghcr.io/project-osrm/osrm-backend:v5.27.1
+FROM ghcr.io/project-osrm/osrm-backend:26.11-debian
 
 RUN apt-get update && apt-get upgrade -y
-RUN apt-get install wget make osmium-tool docker -y
+RUN apt-get install wget make osmium-tool -y
 
 WORKDIR /opt/host
 
