@@ -46,8 +46,17 @@ export const dispatchDirections: NumericDictionary<StationNeighbors> = {
         right: [StationId.dabrowa_gornicza_zabkowice, StationId.dabrowa_gornicza_golonog]
     },
     [StationId.dabrowa_gornicza_zabkowice]: {
-        left: [StationId.dabrowa_gornicza, StationId.dabrowa_gornicza_huta_katowice, StationId.dabrowa_gornicza_golonog, StationId.dabrowa_gornicza_zabkowice_gtb, StationId.dabrowa_gornicza_pogoria],
-        right: [StationId.dabrowa_gornicza_zabkowice_dza, StationId.lazy_lc]
+        up: [StationId.dabrowa_gornicza, StationId.dabrowa_gornicza_pogoria, StationId.dabrowa_gornicza_golonog],
+        down: [StationId.dabrowa_gornicza_zabkowice_gtb],
+        right: [StationId.dabrowa_gornicza_zabkowice_dza]
+    },
+    [StationId.dabrowa_gornicza_zabkowice_dza]: {
+        left: [StationId.dabrowa_gornicza_zabkowice],
+        right: [StationId.lazy_lc, StationId.dabrowa_gornicza_sikorka, StationId.chruszczobrod, StationId.wiesiolka]
+    },
+    [StationId.dabrowa_gornicza_zabkowice_gtb]: {
+        left: [StationId.dabrowa_gornicza_huta_katowice],
+        right: [StationId.dabrowa_gornicza_zabkowice]
     },
     [StationId.lazy]: {
         left: [StationId.lazy_lc],
@@ -201,19 +210,29 @@ export const dispatchDirections: NumericDictionary<StationNeighbors> = {
     },
     [StationId.starzyny]: {
         left: [StationId.kozlow, StationId.sprowa],
-        right: [StationId.koniecpol, StationId.psary],
+        right: [StationId.koniecpol],
+        down: [StationId.psary]
+    },
+    [StationId.sprowa]: {
+        left: [StationId.kozlow],
+        right: [StationId.starzyny]
     },
     [StationId.galkowek]: {
         left: [StationId.koluszki_pzs_r145, StationId.zakowice, StationId.zakowice_poludniowe],
         right: [StationId.lodz_olechow_loc, StationId.justynow, StationId.lodz_andrzejow]
     },
+    [StationId.lodz_andrzejow]: {
+        left: [StationId.bedon, StationId.justynow, StationId.galkowek],
+        right: [StationId.lodz_widzew]
+    },
     [StationId.koluszki]: {
-        left: [StationId.rogow],
-        right: [StationId.koluszki_pzs_r145, StationId.koluszki_pzs_r154]
+        left: [StationId.rogow, StationId.wagry],
+        right: [StationId.koluszki_pzs_r145, StationId.koluszki_pzs_r154],
+        up: [StationId.slotwiny, StationId.zakowice_poludniowe]
     },
     [StationId.lodz_widzew]: {
-        left: [StationId.lodz_widzew_pzs_r3],
-        right: [StationId.lodz_andrzejow]
+        left: [StationId.lodz_chojny, StationId.lodz_widzew_pzs_r3, StationId.lodz_dabrowa_pbs, StationId.lodz_dabrowa, StationId.lodz_zarzew, StationId.lodz_marysin, StationId.lodz_stoki],
+        right: [StationId.lodz_andrzejow, StationId.lodz_andrzejow_szosa]
     },
     [StationId.plycwia]: {
         left: [StationId.skierniewice_p_pzs, StationId.makow],
@@ -225,7 +244,7 @@ export const dispatchDirections: NumericDictionary<StationNeighbors> = {
     },
     [StationId.skierniewice]: {
         left: [StationId.skierniewice_p_pzs, StationId.skierniewice_s_pzs],
-        right: [StationId.skierniewice_gt_201_208]
+        right: [StationId.skierniewice_m_pzs, StationId.skierniewice_gt_201_208]
     },
     [StationId.warszawa_wlochy]: {
         left: [StationId.jozefinow, StationId.warszawa_ursus_polnocny, StationId.warszawa_ursus],
@@ -233,12 +252,171 @@ export const dispatchDirections: NumericDictionary<StationNeighbors> = {
         up: [StationId.warszawa_golabki]
     },
     [StationId.zakowice_poludniowe]: {
-        left: [],
-        right: [StationId.galkowek]
+        left: [StationId.mikolajow],
+        right: [StationId.galkowek],
+        down: [StationId.koluszki, StationId.slotwiny]
     },
     [StationId.zyrardow]: {
         left: [StationId.radziwillow_mazowiecki, StationId.sucha_zyrardowska],
         right: [StationId.miedzyborow, StationId.grodzisk_mazowiecki],
+    },
+    [StationId.baby]: {
+        left: [StationId.rokiciny, StationId.wolborka],
+        right: [StationId.piotrkow_trybunalski, StationId.moszczenica]
+    },
+    [StationId.belchow]: {
+        left: [StationId.sierakowice_skierniewickie, StationId.skierniewice_s_pzs],
+        right: [StationId.lowicz_glowny_pzs_r12, StationId.bobrowniki]
+    },
+    [StationId.gajewniki]: {
+        left: [StationId.borszewice],
+        right: [StationId.zdunska_wola],
+        up: [StationId.zdunska_wola_karsznice],
+        down: [StationId.dionizow]
+    },
+    [StationId.glinnik]: {
+        left: [StationId.strykow, StationId.swedow],
+        right: [StationId.zgierz, StationId.glinnik_wies]
+    },
+    [StationId.glowno]: {
+        left: [StationId.strykow, StationId.bratoszewice],
+        right: [StationId.glowno_polnocne, StationId.domaniewice]
+    },
+    [StationId.lask]: {
+        left: [StationId.pabianice, StationId.kolumna],
+        right: [StationId.gajewniki, StationId.borszewice]
+    },
+    [StationId.lodz_lublinek]: {
+        left: [StationId.pabianice, StationId.pabianice_polnocne],
+        right: [StationId.retkinia, StationId.lodz_retkinia]
+    },
+    [StationId.lodz_chojny]: {
+        left: [StationId.lodz_kaliska, StationId.lodz_kaliska_pzs_r219_r227, StationId.lodz_pabianicka],
+        right: [StationId.lodz_widzew, StationId.lodz_dabrowa_pbs, StationId.lodz_dabrowa],
+        down: [StationId.lodz_olechow_pzs_r3]
+    },
+    [StationId.lowicz_glowny]: {
+        left: [StationId.lowicz_glowny_pzs_r24_r31],
+        right: [StationId.jackowice],
+        up: [StationId.lowicz_przedmiescie]
+    },
+    [StationId.lodz_kaliska]: {
+        left: [StationId.lodz_zabieniec],
+        right: [StationId.lodz_kaliska_pzs_r219_r227],
+        down: [StationId.retkinia]
+    },
+    [StationId.lowicz_przedmiescie]: {
+        left: [StationId.domaniewice, StationId.stare_grudze],
+        right: [StationId.bednary],
+        up: [StationId.lowicz_glowny]
+    },
+    [StationId.lodz_zabieniec]: {
+        left: [StationId.lodz_kaliska],
+        right: [StationId.zgierz, StationId.lodz_zabieniec_gt]
+    },
+    [StationId.pabianice]: {
+        left: [StationId.lodz_lublinek, StationId.pabianice_polnocne],
+        right: [StationId.lask, StationId.chechlo, StationId.dobron]
+    },
+    [StationId.rokiciny]: {
+        left: [StationId.koluszki_pzs_r154, StationId.chrusty_nowe],
+        right: [StationId.baby, StationId.laznow]
+    },
+    [StationId.retkinia]: {
+        left: [StationId.lodz_lublinek, StationId.lodz_retkinia],
+        right: [StationId.lodz_kaliska],
+        down: [StationId.lodz_kaliska_pzs_r219_r227]
+    },
+    [StationId.witonia]: {
+        left: [StationId.leczyca, StationId.gawrony],
+        right: [StationId.kutno]
+    },
+    [StationId.zgierz]: {
+        left: [StationId.lodz_zabieniec, StationId.lodz_zabieniec_gt, StationId.lodz_radogoszcz_zachod],
+        right: [StationId.zgierz_rudunki, StationId.glinnik],
+        up: [StationId.zgierz_polnoc, StationId.zgierz_jaracza],
+        down: [StationId.lodz_marysin, StationId.lodz_radogoszcz_wschod]
+    },
+    [StationId.zgierz_polnoc]: {
+        left: [StationId.zgierz, StationId.zgierz_jaracza],
+        right: [StationId.zgierz_kontrewers]
+    },
+    [StationId.zdunska_wola]: {
+        up: [StationId.zdunska_wola_karsznice],
+        left: [StationId.gajewniki],
+        down: [StationId.dionizow],
+        right: [StationId.izabelow, StationId.sieradz]
+    },
+    [StationId.jozefinow]: {
+        left: [StationId.warszawa_wlochy, StationId.warszawa_glowna_towarowa],
+        right: [StationId.pruszkow]
+    },
+    [StationId.radziwillow_mazowiecki]: {
+        left: [StationId.skierniewice_m_pzs, StationId.skierniewice_rawka],
+        right: [StationId.zyrardow, StationId.jesionka]
+    },
+    [StationId.jackowice]: {
+        left: [StationId.lowicz_glowny, StationId.niedzwiada_lowicka],
+        right: [StationId.zosinow, StationId.zychlin],
+    },
+    [StationId.stara_wies]: {
+        left: [StationId.kutno, StationId.skleczki],
+        right: [StationId.zlotniki_kutnowskie, StationId.zychlin],
+    },
+    [StationId.adampol]: {
+        left: [StationId.lublin_tatary_ltb, StationId.swidnik],
+        right: [StationId.lublin_polnocny],
+    },
+    [StationId.chelm]: {
+        left: [StationId.uherka, StationId.chelm_miasto],
+        right: [StationId.chelm_wschodni],
+    },
+    [StationId.jaszczow]: {
+        left: [StationId.minkowice, StationId.dominow],
+        right: [StationId.trawniki, StationId.biskupice],
+    },
+    [StationId.lublin_glowny]: {
+        left: [StationId.lublin_rury, StationId.lublin_rury_pzs_r12],
+        up: [StationId.lublin_polnocny],
+        down: [StationId.lublin_tatary_lta],
+    },
+    [StationId.minkowice]: {
+        left: [StationId.swidnik, StationId.swidnik_wschod, StationId.swidnik_miasto],
+        right: [StationId.podzamcze, StationId.jaszczow],
+    },
+    [StationId.motycz]: {
+        left: [StationId.lublin_rury, StationId.stasin_polny, StationId.lublin_zachodni],
+        right: [StationId.motycz_lesny, StationId.milocin_lubelski, StationId.sadurki],
+    },
+    [StationId.rejowiec]: {
+        left: [StationId.rejowiec_zachodni],
+        right: [StationId.zawadowka],
+        down: [StationId.rejowiec_poludniowy],
+    },
+    [StationId.swidnik]: {
+        left: [StationId.adampol],
+        right: [StationId.swidnik_miasto, StationId.swidnik_wschod, StationId.minkowice],
+        down: [StationId.lublin_tatary_ltb],
+    },
+    [StationId.trawniki]: {
+        left: [StationId.jaszczow, StationId.biskupice],
+        right: [StationId.wolka_kanska, StationId.kanie]
+    },
+    [StationId.naleczow]: {
+        left: [StationId.sadurki, StationId.czeslawice],
+        right: [StationId.lopatki, StationId.klementowice],
+    },
+    [StationId.pulawy]: {
+        left: [StationId.pulawy_azoty, StationId.pulawy_chemia, StationId.pulawy_miasto],
+        right: [StationId.konskowola, StationId.klementowice],
+    },
+    [StationId.pulawy_azoty]: {
+        left: [StationId.golab, StationId.zarzeka],
+        right: [StationId.pulawy_chemia, StationId.pulawy_miasto, StationId.pulawy],
+    },
+    [StationId.zawadowka]: {
+        left: [StationId.uherka, StationId.chelm_miasto],
+        right: [StationId.rejowiec],
     }
 }
 
