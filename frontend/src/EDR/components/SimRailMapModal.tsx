@@ -22,7 +22,7 @@ export const SimRailMapModal: React.FC<Props> = ({ trainId, setModalTrainId, ser
     }, [mapLink]);
 
     return (
-        <Modal className="z-20" show={!!trainId} size="7xl" onClose={() => setModalTrainId(undefined)} position="top-center" style={{ zIndex: 999999 }}>
+        <Modal dismissible className="z-20" show={!!trainId} size="7xl" onClose={() => setModalTrainId(undefined)} position="top-center" style={{ zIndex: 999999 }}>
             <ModalHeader>
                 <div className="flex">
                     <div className="flex pt-1">

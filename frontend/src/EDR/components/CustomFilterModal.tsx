@@ -21,7 +21,7 @@ export const ColumnFilterModal: React.FC<Props> = ({ filterConfig, setFilterConf
     }
 
     return (
-        <Modal show={isOpen} style={{ zIndex: 9999999 }} onClose={onClose}>
+        <Modal dismissible show={isOpen} style={{ zIndex: 9999999 }} onClose={onClose}>
             <ModalHeader>
                 <span className="font-bold">{t('EDR_UI_filter_customisation')}</span>
             </ModalHeader>

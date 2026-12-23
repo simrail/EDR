@@ -1,4 +1,4 @@
-import { Modal, Table, Spinner, TableBody, TableHead, TableHeadCell, TableCell, TableRow, ModalBody, ModalHeader } from "flowbite-react";
+import { Modal, Table, Spinner, TableBody, TableHead, TableCell, TableRow, ModalBody, ModalHeader, TableHeadCell } from "flowbite-react";
 import React from "react";
 import { DetailedTrain } from "../functions/trainDetails";
 import TrainTimetableTimeline from "./TrainTimetableTimeline";
@@ -29,9 +29,11 @@ const TrainTimetableBody: React.FC<BodyProps> = ({ timetable, closestStation, cl
     return (
         <Table className={frameHeight} striped>
             <TableHead>
-                <TableHeadCell>{t('EDR_UI_timetable_times')}</TableHeadCell>
-                <TableHeadCell>{t('EDR_UI_timetable_station')}</TableHeadCell>
-                <TableHeadCell>{t('EDR_UI_timetable_layover')}</TableHeadCell>
+                <tr>
+                    <TableHeadCell>{t('EDR_UI_timetable_times')}</TableHeadCell>
+                    <TableHeadCell>{t('EDR_UI_timetable_station')}</TableHeadCell>
+                    <TableHeadCell>{t('EDR_UI_timetable_layover')}</TableHeadCell>
+                </tr>
             </TableHead>
             <TableBody>
                 {timetable.map((ttRow, index: number) => {
@@ -77,7 +79,7 @@ const TrainTimetableBody: React.FC<BodyProps> = ({ timetable, closestStation, cl
 export const TrainTimetableModal: React.FC<Props> = React.memo(({ trainDetails, setModalTrainId, trainTimetable }) => {
     const nextStation = trainDetails?.timetable?.find(entry => entry.indexOfPoint === trainDetails?.TrainData?.VDDelayedTimetableIndex);
 
-    return trainDetails?.TrainNoLocal ? <Modal className="z-20" show={!!trainDetails?.TrainNoLocal} size="7xl" onClose={() => setModalTrainId(undefined)} position="top-center" style={{ zIndex: 999999 }}>
+    return trainDetails?.TrainNoLocal ? <Modal dismissible className="z-20" show={!!trainDetails?.TrainNoLocal} size="7xl" onClose={() => setModalTrainId(undefined)} position="top-center" style={{ zIndex: 999999 }}>
         <ModalHeader>
             <div className="flex justify-around">
                 <span>N° {trainDetails?.TrainNoLocal}</span>
