@@ -12,7 +12,9 @@ import { LoadingScreen } from "./components/LoadingScreen";
 import { DetailedTrain, getTrainDetails } from "./functions/trainDetails";
 import { postConfig } from "../config/stations";
 import { Station } from "@simrail/types";
-import { Dictionary, flatMap, groupBy } from "lodash";
+import { Dictionary } from "lodash";
+import flatMap from "lodash/flatMap.js"
+import groupBy from "lodash/groupBy.js"
 import { redirect, useParams } from "react-router-dom";
 import { useSnackbar } from "notistack";
 import { StringParam, useQueryParam } from "use-query-params";

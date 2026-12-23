@@ -2,7 +2,8 @@ import { newInternalIdToSrId, POSTS } from "./config.js";
 import express from "express";
 import { getStationTimetable } from "./dataTransformer/stations.js";
 import { getTrainTimetable } from "./dataTransformer/train.js";
-import { keyBy, sortBy } from "lodash";
+import keyBy from "lodash/keyBy.js";
+import sortBy from "lodash/sortBy.js"
 import { IFrontendStationTrainRow } from "./interfaces/IFrontendStationTrainRow.js";
 import { IEdrServerTrain } from "./interfaces/IEdrServerTrain.js";
 import { ISpeedLimit } from "./interfaces/ISpeedLimit.js";

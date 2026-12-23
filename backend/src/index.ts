@@ -73,7 +73,7 @@ const updateTimetable = async () => {
                                 stopTypeNumber,
                                 timetableType: edrTimetableEntry?.timetableType,
                             } as IFullTrainTimetable;
-                        }),
+                        }).toSorted((entry1, entry2) => new Date(entry1.arrivalTime || 0).getTime() - new Date(entry2.arrivalTime || 0).getTime()),
                     } as IFullServerTrain;
                 });
 
@@ -123,9 +123,6 @@ const corsConfig: CorsOptions = {
 
 app.use(cors(corsConfig)).use(Logger).use(helmet()).use(express.json()).use(compression());
 app
-    /*.set("etag", false)
-    .set("Cache-control", "no-cache")*/
-    .options('*', cors(corsConfig))
     .get("/", (req: express.Request, res: express.Response) => res.send("Simrail Community EDR"))
     .get("/servers", getServerList)
     .get("/server/time/:serverCode", getServerTime)

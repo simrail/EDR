@@ -1,4 +1,5 @@
-import { omit, sortBy } from "lodash";
+import sortBy from "lodash/sortBy.js"
+import omit from "lodash/omit.js"
 import { IEdrServerTrain } from "../interfaces/IEdrServerTrain.js";
 import { IFrontendStationTrainRow } from "../interfaces/IFrontendStationTrainRow.js";
 

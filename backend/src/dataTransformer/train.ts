@@ -1,4 +1,5 @@
-import { groupBy, sortBy } from "lodash";
+import sortBy from "lodash/sortBy.js"
+import groupBy from "lodash/groupBy.js"
 import { ISpeedLimit } from "../interfaces/ISpeedLimit.js";
 import { IEdrServerTrain } from "../interfaces/IEdrServerTrain.js";
 import { IFrontendTrainScheduleRow } from "../interfaces/IFrontendTrainScheduleRow.js";
