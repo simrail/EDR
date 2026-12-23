@@ -14,6 +14,7 @@
 ### Other
 
 - Codebase maintenance
+- Thank you @NishizakiHayato for providing images for dispatch posts & trains as well as direction display configuration for dispatch posts
 
 ## *2.7 - 2025-05-18*
 
