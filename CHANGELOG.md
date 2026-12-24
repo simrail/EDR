@@ -1,6 +1,6 @@
 # Simrail Community EDR Changelog
 
-## *2.8 - UNRELEASED*
+## *2.8 - 2026-12-24*
 
 ### Changes and features
 
