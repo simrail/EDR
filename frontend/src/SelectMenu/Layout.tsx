@@ -17,11 +17,6 @@ import OFPMafia from "../images/communities/ofpmafia.webp";
 import { SubNavigation, SubNavigationProps } from "../EDR/components/SubNavigation";
 import { Link } from "react-router-dom";
 
-const DropdownFlagIcon: React.FC<any> = ({ children }) =>
-    <span className="h-4 w-4 mr-4">
-        {children}
-    </span>
-
 type Props = {
     children?: any,
     title: string,
@@ -44,43 +39,43 @@ export const SelectMenuLayout: React.FC<Props & SubNavigationProps> = ({ childre
             <NavbarCollapse>
                 <div className="flex items-center space-x-4">
                     <Dropdown label={<>{t("NAVBAR_language")} ({i18n.language.toUpperCase()})</>} inline>
-                        <DropdownItem icon={() => <DropdownFlagIcon><CZ /></DropdownFlagIcon>} onClick={() => i18n.changeLanguage("cz")}>
+                        <DropdownItem icon={CZ} onClick={() => i18n.changeLanguage("cz")}>
                             Česky
                         </DropdownItem>
-                        <DropdownItem icon={() => <DropdownFlagIcon><DE /></DropdownFlagIcon>} onClick={() => i18n.changeLanguage("de")}>
+                        <DropdownItem icon={DE} onClick={() => i18n.changeLanguage("de")}>
                             Deutsch
                         </DropdownItem>
-                        <DropdownItem icon={() => <DropdownFlagIcon><GB /></DropdownFlagIcon>} onClick={() => i18n.changeLanguage("en")}>
+                        <DropdownItem icon={GB} onClick={() => i18n.changeLanguage("en")}>
                             English
                         </DropdownItem>
-                        <DropdownItem icon={() => <DropdownFlagIcon><ES /></DropdownFlagIcon>} onClick={() => i18n.changeLanguage("es")}>
+                        <DropdownItem icon={ES} onClick={() => i18n.changeLanguage("es")}>
                             Español
                         </DropdownItem>
-                        <DropdownItem icon={() => <DropdownFlagIcon><FR /></DropdownFlagIcon>} onClick={() => i18n.changeLanguage("fr")}>
+                        <DropdownItem icon={FR} onClick={() => i18n.changeLanguage("fr")}>
                             Français
                         </DropdownItem>
-                        <DropdownItem icon={() => <DropdownFlagIcon><IT /></DropdownFlagIcon>} onClick={() => i18n.changeLanguage("it")}>
+                        <DropdownItem icon={IT} onClick={() => i18n.changeLanguage("it")}>
                             Italiano
                         </DropdownItem>
-                        <DropdownItem icon={() => <DropdownFlagIcon><HU /></DropdownFlagIcon>} onClick={() => i18n.changeLanguage("hu")}>
+                        <DropdownItem icon={HU} onClick={() => i18n.changeLanguage("hu")}>
                             Magyar
                         </DropdownItem>
-                        <DropdownItem icon={() => <DropdownFlagIcon><NO /></DropdownFlagIcon>} onClick={() => i18n.changeLanguage("no")}>
+                        <DropdownItem icon={NO} onClick={() => i18n.changeLanguage("no")}>
                             Norsk
                         </DropdownItem>
-                        <DropdownItem icon={() => <DropdownFlagIcon><PL /></DropdownFlagIcon>} onClick={() => i18n.changeLanguage("pl")}>
+                        <DropdownItem icon={PL} onClick={() => i18n.changeLanguage("pl")}>
                             Polski
                         </DropdownItem>
-                        <DropdownItem icon={() => <DropdownFlagIcon><RO /></DropdownFlagIcon>} onClick={() => i18n.changeLanguage("ro")}>
+                        <DropdownItem icon={RO} onClick={() => i18n.changeLanguage("ro")}>
                             Română
                         </DropdownItem>
-                        <DropdownItem icon={() => <DropdownFlagIcon><SK /></DropdownFlagIcon>} onClick={() => i18n.changeLanguage("sk")}>
+                        <DropdownItem icon={SK} onClick={() => i18n.changeLanguage("sk")}>
                             Slovenčina
                         </DropdownItem>
-                        <DropdownItem icon={() => <DropdownFlagIcon><RU /></DropdownFlagIcon>} onClick={() => i18n.changeLanguage("ru")}>
+                        <DropdownItem icon={RU} onClick={() => i18n.changeLanguage("ru")}>
                             Русский
                         </DropdownItem>
-                        <DropdownItem icon={() => <DropdownFlagIcon><CN /></DropdownFlagIcon>} onClick={() => i18n.changeLanguage("cn")}>
+                        <DropdownItem icon={CN} onClick={() => i18n.changeLanguage("cn")}>
                             中文
                         </DropdownItem>
                     </Dropdown>

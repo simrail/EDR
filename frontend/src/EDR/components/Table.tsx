@@ -9,7 +9,6 @@ import { postConfig } from "../../config/stations";
 import { FilterConfig } from "..";
 import { DetailedTrain } from "../functions/trainDetails";
 import { TrainTimetableModal } from "./TrainTimetableModal";
-import classNames from "classnames";
 import { ISteamUser } from "../../config/ISteamUser";
 import { TrainTimeTableRow } from "../../Sirius";
 import { Dictionary } from "lodash";
